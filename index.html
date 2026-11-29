@@ -369,8 +369,21 @@ h2 .serif { color: var(--orange-light); font-size: 1em; letter-spacing: -0.03em;
 
 
 /* ============ PAINÉIS DE LED ============ */
-.led-track { display: flex; gap: 18px; align-items: flex-end; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 22px 26px; margin: 0 -22px 8px; scrollbar-width: none; scroll-padding-left: 22px; }
-.led-track::-webkit-scrollbar { display: none; }
+.led-track {
+  --pad: max(22px, calc((100vw - 1180px) / 2 + 22px));
+  display: flex; gap: 18px; align-items: flex-end; overflow-x: auto; scroll-snap-type: x proximity; scroll-behavior: smooth;
+  margin: 0 calc(50% - 50vw) 8px; padding: 10px var(--pad) 22px; scroll-padding-left: var(--pad);
+  cursor: grab; overscroll-behavior-x: contain;
+  scrollbar-width: thin; scrollbar-color: var(--orange) rgba(255,255,255,0.08);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--pad), #000 calc(100% - var(--pad)), transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--pad), #000 calc(100% - var(--pad)), transparent 100%);
+}
+.led-track.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+.led-track::-webkit-scrollbar { height: 6px; }
+.led-track::-webkit-scrollbar-track { background: rgba(255,255,255,0.08); border-radius: 6px; margin: 0 var(--pad); }
+.led-track::-webkit-scrollbar-thumb { background: linear-gradient(90deg, var(--orange), var(--orange-light)); border-radius: 6px; }
+.led-track video, .led-track img { -webkit-user-drag: none; user-select: none; }
+.led-hint { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 0 22px; color: var(--dim); font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em; }
 .led-item { flex: none; scroll-snap-align: start; margin: 0; }
 .led-screen {
   --h: clamp(230px, 26vw, 330px);
@@ -389,7 +402,8 @@ h2 .serif { color: var(--orange-light); font-size: 1em; letter-spacing: -0.03em;
 .led-live i { width: 6px; height: 6px; border-radius: 50%; background: #2bd96b; box-shadow: 0 0 8px #2bd96b; animation: blink 1.4s steps(2, start) infinite; }
 .led-grid { margin-top: 18px; }
 @media (max-width: 700px) {
-  .led-track { margin: 0 -12px 6px; padding: 6px 16px 22px; gap: 14px; scroll-padding-left: 16px; }
+  .led-track { --pad: 16px; gap: 14px; padding-top: 6px; }
+  .led-hint .works-controls { display: none; }
   .led-screen { --h: 180px; border-width: 5px; }
 }
 
@@ -938,6 +952,13 @@ footer { border-top: 1px solid var(--stroke); padding: 34px 22px calc(40px + env
       <figure class="led-item"><div class="led-screen" style="--ar:16/9"><span class="led-live"><i></i>NO AR</span><video data-led="led-zeiss-h" muted loop playsinline preload="none" poster="media/led-zeiss-h.jpg"></video></div><div class="led-pole"></div><figcaption><b>1920×1080</b>Campanha promocional</figcaption></figure>
       <figure class="led-item"><div class="led-screen" style="--ar:9/16"><span class="led-live"><i></i>NO AR</span><video data-led="led-grifes-v" muted loop playsinline preload="none" poster="media/led-grifes-v.jpg"></video></div><div class="led-pole"></div><figcaption><b>1080×1920</b>Mesma peça, outro formato</figcaption></figure>
     </div>
+    <div class="led-hint">
+      <span>← Arraste para ver mais motions →</span>
+      <div class="works-controls">
+        <button class="icon-btn" id="ledPrev" aria-label="Motion anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="icon-btn" id="ledNext" aria-label="Próximo motion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+    </div>
 
     <div class="grid three led-grid">
       <article class="card reveal">
@@ -1319,6 +1340,18 @@ const CONFIG = {
       else v.pause();
     }), { threshold: 0.35 });
     vids.forEach((v) => io.observe(v));
+  })();
+  (function ledScroll() {
+    const t = document.getElementById('ledTrack'), pv = document.getElementById('ledPrev'), nx = document.getElementById('ledNext');
+    const step = () => Math.max(260, t.clientWidth * 0.6);
+    pv.addEventListener('click', () => t.scrollBy({ left: -step() }));
+    nx.addEventListener('click', () => t.scrollBy({ left: step() }));
+    const upd = () => { const max = t.scrollWidth - t.clientWidth; pv.disabled = t.scrollLeft < 4; nx.disabled = t.scrollLeft > max - 4; };
+    t.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true }); addEventListener('resize', upd, { passive: true }); upd();
+    let down = false, sx = 0, sl = 0;
+    t.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; sx = e.clientX; sl = t.scrollLeft; });
+    addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5) t.classList.add('dragging'); if (t.classList.contains('dragging')) t.scrollLeft = sl - dx; });
+    addEventListener('pointerup', () => { down = false; t.classList.remove('dragging'); });
   })();
 
   /* ---------- Carrossel de trabalhos ---------- */
