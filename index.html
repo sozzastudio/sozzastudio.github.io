@@ -368,6 +368,25 @@ h2 .serif { color: var(--orange-light); font-size: 1em; letter-spacing: -0.03em;
 .works-foot p { margin: 0; color: var(--dim); font-size: 0.85rem; font-family: var(--mono); letter-spacing: 0.04em; }
 
 
+
+/* ============ PORTFÓLIO DE DESIGN ============ */
+.art-head { margin: 46px 0 14px; }
+.art-track { align-items: stretch; }
+.art-item {
+  position: relative; flex: none; scroll-snap-align: start; padding: 0; border: 1px solid var(--stroke-2); cursor: zoom-in;
+  width: clamp(220px, 22vw, 280px); aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: #111;
+  transition: transform 0.5s var(--ease), border-color 0.4s, box-shadow 0.5s;
+}
+.art-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); -webkit-user-drag: none; user-select: none; }
+.art-item:hover { transform: translateY(-6px); border-color: rgba(255,90,0,0.6); box-shadow: 0 30px 60px -24px rgba(255,90,0,0.5); }
+.art-item:hover img { transform: scale(1.05); }
+.art-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 12px; text-align: left; color: #fff; font-size: 0.9rem; font-weight: 600; background: linear-gradient(to top, rgba(0,0,0,0.85), transparent); opacity: 0; transform: translateY(8px); transition: opacity 0.4s, transform 0.4s var(--ease); }
+.art-cap small { display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange-light); font-weight: 500; margin-bottom: 3px; }
+.art-item:hover .art-cap, .art-item:focus-visible .art-cap { opacity: 1; transform: none; }
+.art-big { display: block; max-height: 86vh; max-width: 92vw; border-radius: 16px; border: 1px solid var(--stroke-2); box-shadow: 0 40px 120px -30px rgba(255,90,0,0.45); }
+@media (hover: none) { .art-cap { opacity: 1; transform: none; } }
+@media (max-width: 700px) { .art-item { width: 62vw; } .art-head { margin-top: 34px; } }
+
 /* ============ PAINÉIS DE LED ============ */
 .led-track {
   --pad: max(22px, calc((100vw - 1180px) / 2 + 22px));
@@ -933,6 +952,25 @@ footer { border-top: 1px solid var(--stroke); padding: 34px 22px calc(40px + env
         </div>
       </article>
     </div>
+
+    <div class="art-head reveal">
+      <div class="kicker" style="margin:0"><span class="bar"></span>Algumas artes que eu fiz</div>
+    </div>
+    <div class="led-track art-track reveal" id="artTrack" aria-label="Portfólio de design">
+      <button class="art-item" data-art="art-paris" aria-label="Ampliar arte: Paris no olhar"><img src="media/art-paris.jpg" alt="Post de feed para ótica: Paris no olhar" width="720" height="900" loading="lazy" decoding="async" draggable="false"><span class="art-cap"><small>Ótica · Feed</small>Paris no olhar</span></button>
+      <button class="art-item" data-art="art-icone-assinatura" aria-label="Ampliar arte: Ícone com assinatura"><img src="media/art-icone-assinatura.jpg" alt="Post de feed para ótica: Ícone com assinatura" width="720" height="900" loading="lazy" decoding="async" draggable="false"><span class="art-cap"><small>Ótica · Feed</small>Ícone com assinatura</span></button>
+      <button class="art-item" data-art="art-icone" aria-label="Ampliar arte: Ícone"><img src="media/art-icone.jpg" alt="Post de feed para ótica: Ícone" width="720" height="900" loading="lazy" decoding="async" draggable="false"><span class="art-cap"><small>Ótica · Feed</small>Ícone</span></button>
+      <button class="art-item" data-art="art-presenca" aria-label="Ampliar arte: Presença"><img src="media/art-presenca.jpg" alt="Post de feed para ótica: Presença" width="720" height="900" loading="lazy" decoding="async" draggable="false"><span class="art-cap"><small>Ótica · Feed</small>Presença</span></button>
+      <button class="art-item" data-art="art-attitude" aria-label="Ampliar arte: Attitude"><img src="media/art-attitude.jpg" alt="Post de feed para ótica: Attitude" width="720" height="900" loading="lazy" decoding="async" draggable="false"><span class="art-cap"><small>Ótica · Feed</small>Attitude</span></button>
+      <button class="art-item" data-art="art-visao" aria-label="Ampliar arte: Visão autêntica"><img src="media/art-visao.jpg" alt="Post de feed para ótica: Visão autêntica" width="720" height="900" loading="lazy" decoding="async" draggable="false"><span class="art-cap"><small>Ótica · Feed</small>Visão autêntica</span></button>
+    </div>
+    <div class="led-hint">
+      <span>← Arraste para ver mais artes →</span>
+      <div class="works-controls">
+        <button class="icon-btn" id="artPrev" aria-label="Arte anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="icon-btn" id="artNext" aria-label="Próxima arte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+    </div>
   </section>
 
   <!-- ============ PAINÉIS DE LED ============ -->
@@ -1107,6 +1145,12 @@ footer { border-top: 1px solid var(--stroke); padding: 34px 22px calc(40px + env
     Montar
   </a>
 </div>
+
+<!-- Visualizador das artes -->
+<dialog class="lightbox" id="artBox" aria-label="Arte ampliada">
+  <button class="icon-btn lb-close" id="artClose" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="lb-inner"><img id="artBig" class="art-big" alt=""></div>
+</dialog>
 
 <!-- Player dos trabalhos -->
 <dialog class="lightbox" id="lightbox" aria-label="Assistir trabalho">
@@ -1342,8 +1386,8 @@ const CONFIG = {
     }), { threshold: 0.35 });
     vids.forEach((v) => io.observe(v));
   })();
-  (function ledScroll() {
-    const t = document.getElementById('ledTrack'), pv = document.getElementById('ledPrev'), nx = document.getElementById('ledNext');
+  function hScroll(trackId, prevId, nextId) {
+    const t = document.getElementById(trackId), pv = document.getElementById(prevId), nx = document.getElementById(nextId);
     const step = () => Math.max(260, t.clientWidth * 0.6);
     pv.addEventListener('click', () => t.scrollBy({ left: -step() }));
     nx.addEventListener('click', () => t.scrollBy({ left: step() }));
@@ -1352,7 +1396,20 @@ const CONFIG = {
     let down = false, sx = 0, sl = 0;
     t.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; sx = e.clientX; sl = t.scrollLeft; });
     addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5) t.classList.add('dragging'); if (t.classList.contains('dragging')) t.scrollLeft = sl - dx; });
-    addEventListener('pointerup', () => { down = false; t.classList.remove('dragging'); });
+    addEventListener('pointerup', () => { down = false; setTimeout(() => t.classList.remove('dragging'), 0); });
+    return t;
+  }
+  hScroll('ledTrack', 'ledPrev', 'ledNext');
+  const artTrack = hScroll('artTrack', 'artPrev', 'artNext');
+  (function artViewer() {
+    const box = document.getElementById('artBox'), big = document.getElementById('artBig');
+    artTrack.addEventListener('click', (e) => {
+      const b = e.target.closest('.art-item'); if (!b || artTrack.classList.contains('dragging')) return;
+      big.src = media(`${b.dataset.art}-hd.jpg`); big.alt = b.querySelector('img').alt;
+      if (box.showModal) box.showModal(); else window.open(big.src, '_blank');
+    });
+    document.getElementById('artClose').addEventListener('click', () => box.close());
+    box.addEventListener('click', (e) => { if (e.target === box || e.target.classList.contains('lb-inner')) box.close(); });
   })();
 
   /* ---------- Carrossel de trabalhos ---------- */
