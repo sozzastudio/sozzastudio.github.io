@@ -2,516 +2,606 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0a">
-<title>Investimento Criativo | SOZZĀ STUDIO</title>
+<title>Valores | SOZZĀ STUDIO — Vídeo, Story Maker e Design</title>
+<meta name="description" content="Tabela de investimento da SOZZĀ STUDIO: captação, edição de vídeo, pacotes completos, Story Maker para eventos e design para redes sociais. Valores transparentes e orçamento direto pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SOZZĀ STUDIO — Investimento Criativo">
+<meta property="og:description" content="Captação, edição, Story Maker e design. Veja os valores e peça seu orçamento.">
+<meta property="og:image" content="logo-sozza.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Cpath d='M18 18h28v8H26v4h20v16H18v-8h20v-4H18z' fill='%23ff5a00'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
 :root {
   --orange: #ff5a00;
+  --orange-2: #ff7a2e;
   --orange-light: #ffad65;
   --bg: #0a0a0a;
-  --panel: #151515;
+  --bg-2: #0f0f0f;
+  --panel: #141414;
+  --panel-2: #1a1714;
+  --line: #2a2a2a;
+  --line-2: #3a3330;
   --text: #f5f5f5;
-  --muted: #aaa;
+  --text-2: #d6d6d6;
+  --muted: #a3a3a3;
+  --dim: #7d7d7d;
+  --radius: 20px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --nav-h: 68px;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 64px); }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: Inter, Arial, sans-serif;
+  font-family: Inter, system-ui, -apple-system, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 a { color: inherit; }
+img { max-width: 100%; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--orange-light); outline-offset: 3px; border-radius: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.serif { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
 
-/* Barra de progresso no topo */
+/* ============ BARRA DE PROGRESSO ============ */
 .scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
+  position: fixed; top: 0; left: 0; width: 100%; height: 2px;
   background: linear-gradient(90deg, var(--orange), var(--orange-light));
-  transform-origin: left center;
-  transform: scaleX(0);
-  z-index: 999;
-  pointer-events: none;
+  transform-origin: left center; transform: scaleX(0);
+  z-index: 1001; pointer-events: none;
   box-shadow: 0 0 12px rgba(255, 90, 0, 0.7);
 }
 
-.ambient {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 48% 33% at -10% 13%, #ff5a0024, transparent 85%),
-    radial-gradient(ellipse 48% 35% at 110% 72%, #ff5a001c, transparent 85%);
+/* ============ NAV ============ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 0 clamp(16px, 4vw, 40px);
+  transition: background 0.4s var(--ease-out), border-color 0.4s, backdrop-filter 0.4s;
+  border-bottom: 1px solid transparent;
 }
+.nav.scrolled {
+  background: rgba(10, 10, 10, 0.72);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+.nav-logo img { height: 22px; width: auto; display: block; }
+.nav-links { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.nav-links a {
+  text-decoration: none; font-size: 0.86rem; color: var(--muted);
+  padding: 8px 12px; border-radius: 999px; transition: color 0.25s, background 0.25s;
+}
+.nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+.nav-cta { padding: 10px 18px !important; font-size: 0.86rem !important; }
 
-/* HERO & LIQUID CANVAS */
+/* ============ BOTÕES ============ */
+.button {
+  --bx: 0px; --by: 0px;
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  text-decoration: none; border: 0; cursor: pointer;
+  border-radius: 999px; padding: 16px 28px;
+  font-weight: 700; font-size: 0.98rem; letter-spacing: -0.01em;
+  background: var(--orange); color: #fff;
+  box-shadow: 0 8px 30px -8px rgba(255, 90, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.25);
+  transform: translate(var(--bx), var(--by));
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s, background 0.35s, color 0.35s;
+}
+/* preenchimento que sobe por baixo (transição "fill") */
+.button::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(110deg, var(--orange-2), var(--orange-light));
+  clip-path: inset(100% 0 0 0 round 999px);
+  transition: clip-path 0.5s var(--ease-out);
+}
+.button:hover::before { clip-path: inset(0 0 0 0 round 999px); }
+.button:hover { box-shadow: 0 14px 38px -8px rgba(255, 90, 0, 0.75), inset 0 1px 0 rgba(255,255,255,0.3); }
+.button:active { transform: translate(var(--bx), var(--by)) scale(0.97); }
+.button .arrow { transition: transform 0.35s var(--ease-out); }
+.button:hover .arrow { transform: translateX(4px); }
+
+.button.ghost {
+  background: rgba(255,255,255,0.04); color: var(--text);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.button.ghost::before { background: rgba(255,255,255,0.09); }
+.button.ghost:hover { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.28); }
+
+.button.block { width: 100%; padding: 14px 20px; font-size: 0.92rem; }
+.button.soft {
+  background: rgba(255, 90, 0, 0.1); color: var(--orange-light);
+  box-shadow: inset 0 0 0 1px rgba(255, 90, 0, 0.32);
+}
+.button.soft::before { background: var(--orange); }
+.button.soft:hover { color: #fff; }
+
+.wa-icon { width: 18px; height: 18px; flex: none; }
+
+/* ============ HERO ============ */
 .hero {
-  min-height: 82vh;
-  min-height: 82svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
   text-align: center;
-  padding: 110px 20px 100px;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+  padding: calc(var(--nav-h) + 40px) 20px 90px;
+  position: relative; isolation: isolate; overflow: hidden;
   background: #070707;
-  border-bottom: 1px solid rgba(255, 90, 0, 0.14);
 }
-
 .liquid-wrap {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
+  position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
   background: radial-gradient(circle at 50% 45%, #240d04 0%, #070707 78%);
 }
-
 #liquidCanvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-  filter: blur(36px) contrast(1.35);
-  opacity: 0.92;
-  transform: scale(1.12);
+  width: 100%; height: 100%; display: block;
+  filter: blur(36px) contrast(1.35); opacity: 0.85; transform: scale(1.12);
 }
-
-/* Textura sutil de vidro e vinheta para dar profundidade */
 .liquid-overlay {
-  position: absolute;
-  inset: 0;
+  position: absolute; inset: 0; pointer-events: none;
   background:
-    radial-gradient(circle at 50% 45%, transparent 15%, rgba(7, 7, 7, 0.78) 92%),
-    linear-gradient(to bottom, rgba(7, 7, 7, 0.35), transparent 30%, #0a0a0a 100%);
-  pointer-events: none;
+    radial-gradient(circle at 50% 45%, transparent 10%, rgba(7, 7, 7, 0.8) 90%),
+    linear-gradient(to bottom, rgba(7, 7, 7, 0.4), transparent 30%, #0a0a0a 100%);
 }
-
 .liquid-grain {
-  position: absolute;
-  inset: 0;
-  opacity: 0.04;
-  background-image: radial-gradient(#ffffff 1px, transparent 0);
-  background-size: 24px 24px;
-  pointer-events: none;
+  position: absolute; inset: 0; opacity: 0.05; pointer-events: none;
+  background-image: radial-gradient(#ffffff 1px, transparent 0); background-size: 24px 24px;
+  mask-image: radial-gradient(circle at 50% 50%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 20%, transparent 75%);
 }
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 800px;
-  will-change: transform, opacity;
-}
+.hero-content { position: relative; z-index: 2; max-width: 900px; will-change: transform, opacity; }
 
 .logo {
-  width: clamp(220px, 42vw, 430px);
-  max-width: 85%;
-  height: auto;
-  display: block;
-  margin: 0 auto;
+  width: clamp(190px, 34vw, 360px); height: auto; display: block; margin: 0 auto 34px;
   filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.75));
-  animation: heroEnter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: blurIn 1.1s var(--ease-out) both;
 }
 
-.divider {
-  width: 54px;
-  height: 2px;
-  margin: 30px auto 25px;
-  border-radius: 10px;
-  background: var(--orange);
-  animation: heroEnter 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+/* ShinyText — brilho que atravessa o texto */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 16px 8px 10px; border-radius: 999px;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.02em;
+  margin-bottom: 26px;
+  animation: blurIn 1s var(--ease-out) 0.1s both;
+}
+.eyebrow .dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--orange);
+  box-shadow: 0 0 0 0 rgba(255,90,0,0.6); animation: pulse 2.2s infinite;
+}
+.shiny {
+  color: rgba(255,255,255,0.55);
+  background: linear-gradient(110deg, rgba(255,255,255,0) 35%, rgba(255,255,255,0.95) 50%, rgba(255,255,255,0) 65%) 0 0 / 250% 100% no-repeat, none;
+  -webkit-background-clip: text; background-clip: text;
+  animation: shine 4.5s linear infinite;
 }
 
 h1 {
-  font-size: clamp(2.4rem, 7vw, 4.8rem);
-  letter-spacing: -0.055em;
-  line-height: 1.05;
-  margin: 0 0 24px;
-  font-weight: 800;
-  animation: heroEnter 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+  font-size: clamp(2.5rem, 7.4vw, 5.6rem);
+  letter-spacing: -0.05em; line-height: 1.02; margin: 0 0 24px; font-weight: 800;
+  text-wrap: balance;
+}
+h1 .serif { font-size: 1.08em; letter-spacing: -0.02em; padding-right: 0.06em; }
+.grad {
+  background: linear-gradient(100deg, #ff5a00 0%, #ffad65 45%, #ff5a00 90%);
+  background-size: 200% 100%;
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  animation: gradMove 6s ease-in-out infinite alternate;
 }
 
-h1 span {
-  background: linear-gradient(110deg, #ff5a00, #ffad65);
-  color: transparent;
-  background-clip: text;
-  -webkit-background-clip: text;
+/* BlurText — palavras surgem do desfoque, em cascata */
+.blur-word {
+  display: inline-block; white-space: pre;
+  animation: blurWord 0.9s var(--ease-out) both;
+  animation-delay: calc(0.25s + var(--i) * 0.08s);
 }
 
-.hero p {
-  font-size: clamp(0.98rem, 2vw, 1.2rem);
-  line-height: 1.7;
-  color: #dcdcdc;
-  max-width: 660px;
-  margin: 0 auto;
-  animation: heroEnter 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.7; color: #d4d4d4;
+  max-width: 640px; margin: 0 auto 36px; text-wrap: pretty;
+  animation: blurIn 1s var(--ease-out) 0.75s both;
 }
+.hero-actions {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  animation: blurIn 1s var(--ease-out) 0.9s both;
+}
+.hero-stats {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px;
+  margin: 54px auto 0; max-width: 680px;
+  background: rgba(255,255,255,0.08); border-radius: 18px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  animation: blurIn 1s var(--ease-out) 1.05s both;
+}
+.hero-stats div {
+  background: rgba(12, 10, 9, 0.75); padding: 18px 14px;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.hero-stats b { display: block; font-size: clamp(1.15rem, 2.6vw, 1.55rem); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.hero-stats small { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 4px; line-height: 1.4; }
 
 .scroll-cue {
-  position: absolute;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 24px;
-  height: 38px;
-  border: 1.5px solid rgba(255, 255, 255, 0.25);
-  border-radius: 20px;
-  display: flex;
-  justify-content: center;
-  padding-top: 7px;
-  opacity: 0.7;
-  animation: heroEnter 1s ease 0.6s both;
+  position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+  width: 24px; height: 38px; border: 1.5px solid rgba(255, 255, 255, 0.25); border-radius: 20px;
+  display: flex; justify-content: center; padding-top: 7px; opacity: 0.6;
+  animation: fadeIn 1s ease 1.4s both;
+}
+.scroll-cue span { width: 3px; height: 7px; background: var(--orange); border-radius: 3px; animation: scrollWheel 1.8s ease-in-out infinite; }
+
+/* ============ SUBNAV DE CATEGORIAS (pílula deslizante) ============ */
+.cats {
+  position: sticky; top: calc(var(--nav-h) + 8px); z-index: 50;
+  display: flex; justify-content: center; margin: -28px auto 0; padding: 0 16px;
+  pointer-events: none;
+}
+.cats-inner {
+  position: relative; pointer-events: auto;
+  display: flex; gap: 2px; padding: 5px; max-width: 100%;
+  overflow-x: auto; scrollbar-width: none;
+  background: rgba(20, 20, 20, 0.78);
+  backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255,255,255,0.09); border-radius: 999px;
+  box-shadow: 0 10px 40px -10px rgba(0,0,0,0.8);
+}
+.cats-inner::-webkit-scrollbar { display: none; }
+.cats a {
+  position: relative; z-index: 1; flex: none;
+  text-decoration: none; font-size: 0.85rem; font-weight: 500; color: var(--muted);
+  padding: 9px 16px; border-radius: 999px; transition: color 0.35s;
+}
+.cats a.active { color: #fff; }
+.cats-pill {
+  position: absolute; z-index: 0; top: 5px; left: 0; height: calc(100% - 10px); width: 0;
+  border-radius: 999px; background: var(--orange);
+  box-shadow: 0 4px 18px -4px rgba(255,90,0,0.7);
+  transition: transform 0.55s var(--ease-spring), width 0.55s var(--ease-spring), opacity 0.3s;
+  opacity: 0;
 }
 
-.scroll-cue span {
-  width: 3px;
-  height: 7px;
-  background: var(--orange);
-  border-radius: 3px;
-  animation: scrollWheel 1.8s ease-in-out infinite;
+/* ============ LAYOUT ============ */
+main { max-width: 1180px; margin: 0 auto; padding: 90px 22px 60px; }
+section { margin-bottom: 120px; }
+
+.section-head { margin-bottom: 34px; max-width: 720px; }
+.kicker {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--orange-light); margin-bottom: 14px;
 }
-
-/* CONTEÚDO PRINCIPAL */
-main {
-  max-width: 1150px;
-  margin: 0 auto;
-  padding: 75px 22px 90px;
-}
-
-section { margin-bottom: 95px; }
-
-.section-heading {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 30px;
-  flex-wrap: wrap;
-}
-
-.line {
-  height: 2px;
-  width: 45px;
-  background: var(--orange);
-  transform-origin: left center;
-}
-
+.kicker::before { content: ""; width: 28px; height: 2px; background: var(--orange); border-radius: 2px; }
 h2 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  margin: 0;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.9rem, 4.4vw, 3rem); margin: 0 0 12px;
+  letter-spacing: -0.045em; line-height: 1.08; font-weight: 800; text-wrap: balance;
 }
+h2 .serif { color: var(--orange-light); font-size: 1.1em; }
+.lead { color: var(--muted); font-size: 1.02rem; line-height: 1.7; margin: 0; text-wrap: pretty; }
 
-h2 small {
-  font-size: 0.65em;
-  color: #999;
-  font-weight: 300;
-  letter-spacing: 0;
-}
-
-.grid { display: grid; gap: 20px; }
+.grid { display: grid; gap: 18px; }
 .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
+/* ============ CARDS (SpotlightCard) ============ */
 .card {
-  --mx: 50%;
-  --my: 50%;
-  position: relative;
-  border: 1px solid #323232;
-  border-radius: 19px;
-  background: var(--panel);
-  padding: 27px;
-  transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.38s, border-color 0.38s, background 0.38s;
-  min-width: 0;
-  overflow: hidden;
+  --mx: 50%; --my: 50%;
+  position: relative; min-width: 0; overflow: hidden;
+  display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: linear-gradient(180deg, #161616, #121212);
+  padding: 28px;
+  transition: transform 0.45s var(--ease-out), box-shadow 0.45s, border-color 0.45s;
 }
-
-/* Brilho sutil que segue o mouse no card */
 .card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(320px circle at var(--mx) var(--my), rgba(255, 90, 0, 0.12), transparent 65%);
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(380px circle at var(--mx) var(--my), rgba(255, 90, 0, 0.13), transparent 60%);
+  opacity: 0; transition: opacity 0.4s ease;
 }
-
 .card:hover::before { opacity: 1; }
-
-.card:hover {
-  transform: translateY(-7px);
-  border-color: #ff5a00b0;
-  box-shadow: 0 15px 45px #ff5a002b;
-  background: #1b1714;
+.card:hover { border-color: rgba(255, 90, 0, 0.5); box-shadow: 0 24px 60px -24px rgba(255, 90, 0, 0.35); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover, .card.reveal.visible:hover { transform: translateY(-6px); }
 }
-
-.card h3 {
-  font-size: clamp(1.05rem, 2vw, 1.5rem);
-  margin: 14px 0 7px;
-}
-
-.card p {
-  color: #aaa;
-  line-height: 1.6;
-  font-size: 0.9rem;
-}
-
-.card .desc { min-height: 95px; }
+.card > * { position: relative; }
 
 .tag {
-  display: inline-block;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  font-weight: 700;
-  border-radius: 25px;
-  background: #292929;
-  color: #ddd;
-  padding: 7px 11px;
+  align-self: flex-start;
+  display: inline-block; font-size: 0.68rem; letter-spacing: 0.1em; font-weight: 700;
+  border-radius: 999px; background: #232323; color: #d0d0d0; padding: 6px 11px;
+  border: 1px solid #303030;
 }
+.tag.orange { color: var(--orange-light); background: rgba(255,90,0,0.12); border-color: rgba(255,90,0,0.3); }
 
-.tag.orange {
-  color: var(--orange);
-  background: #ff5a0024;
-  border: 1px solid #ff5a0040;
-}
+.card h3 { font-size: 1.4rem; margin: 16px 0 6px; letter-spacing: -0.03em; }
+.card .sub { color: var(--orange-light); font-size: 0.88rem; font-weight: 600; margin: 0 0 14px; }
+.card .desc { color: var(--muted); line-height: 1.65; font-size: 0.92rem; margin: 0 0 20px; }
 
+.price-wrap { margin-top: auto; padding-top: 20px; border-top: 1px solid #262626; }
+.price-label { color: var(--dim); font-size: 0.76rem; margin: 0 0 4px; letter-spacing: 0.02em; }
 .price {
-  font-size: clamp(1.35rem, 3vw, 2.2rem);
-  font-weight: 800;
-  color: white;
-  margin: 12px 0 0;
+  font-size: clamp(1.9rem, 3.4vw, 2.5rem); font-weight: 800; letter-spacing: -0.045em;
+  line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.price small { font-size: 0.45em; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-right: 3px; vertical-align: 0.55em; }
+.price-note { font-size: 0.8rem; color: var(--muted); margin: 6px 0 0; }
+.price-note b { color: var(--orange-light); font-weight: 600; }
+.card .button { margin-top: 20px; }
+
+.features { list-style: none; padding: 0; margin: 4px 0 22px; display: grid; gap: 11px; }
+.features li { display: flex; gap: 11px; align-items: flex-start; font-size: 0.92rem; color: var(--text-2); line-height: 1.45; }
+.features li::before {
+  content: ""; flex: none; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%;
+  background: rgba(255,90,0,0.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff7a2e' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 11px no-repeat;
 }
 
-.price.orange { color: var(--orange); }
-
-.price-label {
-  color: #888 !important;
-  font-size: 0.76rem !important;
-  margin: 0;
-}
-
-.feature {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.9rem;
-  color: #ddd;
-  margin: 10px 0;
-}
-
-.check {
-  color: var(--orange);
-  font-weight: 800;
-}
-
-.package {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 270px;
-}
-
-.package .bottom {
-  border-top: 1px solid #343434;
-  padding-top: 18px;
-  text-align: center;
-}
-
+/* Card em destaque — StarBorder (borda com luz girando) */
 .featured {
-  border: 2px solid var(--orange);
-  background: linear-gradient(170deg, #1d110c, #141414);
+  border-color: transparent;
+  background:
+    linear-gradient(170deg, #1f120b, #141414) padding-box,
+    conic-gradient(from var(--angle, 0deg), rgba(255,90,0,0.25), var(--orange) 10%, #ffd1a8 16%, var(--orange) 22%, rgba(255,90,0,0.25) 40%, rgba(255,90,0,0.25)) border-box;
+  border: 1.5px solid transparent;
+  animation: spinBorder 5s linear infinite;
+  box-shadow: 0 30px 80px -30px rgba(255, 90, 0, 0.45);
 }
-
-.featured h3 { color: var(--orange); }
-
+.featured:hover { border-color: transparent; }
+@property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 .ribbon {
-  position: absolute;
-  right: 0;
-  top: 0;
-  padding: 8px 12px;
-  background: var(--orange);
-  border-radius: 0 16px 0 16px;
-  font-size: 0.7rem;
-  font-weight: 800;
+  position: absolute !important; right: 18px; top: 18px;
+  padding: 6px 11px; border-radius: 999px;
+  background: var(--orange); color: #fff;
+  font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em;
+  box-shadow: 0 6px 18px -4px rgba(255,90,0,0.7);
 }
 
-.capture { padding: 30px; }
+/* ============ CAPTAÇÃO ============ */
+.hours { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.hour-card { padding: 26px; }
+.hour-card .h-title { display: flex; align-items: baseline; gap: 6px; margin: 0; }
+.hour-card .h-title b { font-size: 2.6rem; letter-spacing: -0.05em; line-height: 1; }
+.hour-card .h-title span { color: var(--muted); font-size: 0.9rem; }
+.hour-card .h-desc { color: var(--muted); font-size: 0.86rem; margin: 8px 0 22px; }
+.hour-card .price { font-size: clamp(1.6rem, 2.8vw, 2.1rem); }
+.per-hour { display: inline-block; margin-top: 8px; font-size: 0.78rem; color: var(--muted); }
+.per-hour b { color: var(--text-2); font-weight: 600; }
+.best .per-hour b { color: var(--orange-light); }
 
-.capture-item {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  align-items: end;
-  padding: 18px 0;
-  border-bottom: 1px solid #333;
+/* ============ STORY EXTRAS ============ */
+.extras {
+  margin-top: 18px; padding: 24px 26px; border-radius: var(--radius);
+  background: rgba(255, 90, 0, 0.045); border: 1px solid rgba(255, 90, 0, 0.19);
+  display: grid; grid-template-columns: auto 1fr; gap: 10px 28px; align-items: start;
 }
-
-.capture-item:last-child { border: 0; }
-.capture-item b { font-size: clamp(1rem, 2.2vw, 1.45rem); }
-.capture-item small { display: block; color: #888; margin-bottom: 5px; }
-.capture-item span { font-weight: 800; font-size: clamp(1.1rem, 2.5vw, 1.6rem); white-space: nowrap; }
-
-.cta {
-  text-align: center;
-  padding: 48px 30px;
-  background: linear-gradient(145deg, #1a1613, #141414);
-  border: 1px solid #35302c;
-  border-radius: 25px;
+.extras h3 { margin: 0; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange-light); padding-top: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; gap: 8px; align-items: baseline;
+  padding: 8px 14px; border-radius: 999px; font-size: 0.86rem;
+  background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08); color: var(--text-2);
 }
+.chip b { color: #fff; font-weight: 700; }
+.extras .terms { grid-column: 2; margin: 4px 0 0; color: var(--dim); font-size: 0.8rem; line-height: 1.65; }
 
-.cta h2 { font-size: clamp(1.65rem, 4vw, 2.8rem); }
-.cta p { color: #aaa; line-height: 1.7; }
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  border-radius: 50px;
-  background: var(--orange);
-  padding: 17px 31px;
-  font-weight: 700;
-  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+/* ============ COMO FUNCIONA ============ */
+.steps { counter-reset: step; }
+.step { padding: 30px 28px; }
+.step-num {
+  width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
+  font-weight: 800; font-size: 1rem; color: var(--orange-light);
+  background: rgba(255,90,0,0.1); border: 1px solid rgba(255,90,0,0.25);
+  margin-bottom: 20px;
 }
+.step h3 { margin: 0 0 8px; font-size: 1.15rem; }
+.step p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.65; }
 
-.button:hover {
-  transform: translateY(-3px);
-  background: #fb721e;
-  box-shadow: 0 9px 25px #ff5a0044;
+/* ============ PORTFÓLIO ============ */
+.portfolio {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px; align-items: center;
+  padding: clamp(32px, 5vw, 60px); border-radius: 28px;
+  background: linear-gradient(135deg, #1d120c, #121212 60%);
+  border: 1px solid var(--line-2);
 }
+.portfolio::after {
+  content: ""; position: absolute; z-index: -1; right: -120px; top: -120px; width: 420px; height: 420px;
+  background: radial-gradient(circle, rgba(255,90,0,0.35), transparent 65%);
+  filter: blur(20px);
+}
+.portfolio h2 { margin-bottom: 14px; }
+.portfolio .actions { display: flex; justify-content: flex-end; }
+.reel-stack { display: flex; gap: 10px; justify-content: center; }
+.reel {
+  width: 74px; height: 130px; border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: linear-gradient(160deg, rgba(255,90,0,0.5), rgba(20,20,20,0.9));
+  position: relative; overflow: hidden;
+  box-shadow: 0 18px 40px -16px rgba(0,0,0,0.9);
+}
+.reel:nth-child(2) { transform: translateY(-14px); background: linear-gradient(160deg, rgba(255,173,101,0.55), rgba(20,20,20,0.9)); }
+.reel:nth-child(3) { background: linear-gradient(160deg, rgba(217,61,0,0.6), rgba(20,20,20,0.9)); }
+.reel::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; transform: translate(-50%, -50%);
+  border-radius: 50%; background: rgba(255,255,255,0.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff5a00'%3E%3Cpath d='M9 7l9 5-9 5z'/%3E%3C/svg%3E") 55% center / 14px no-repeat;
+}
+.portfolio-side { display: flex; flex-direction: column; align-items: center; gap: 26px; }
+
+/* ============ FAQ (acordeão com transição de altura) ============ */
+.faq { display: grid; gap: 10px; max-width: 860px; }
+.faq-item { border: 1px solid var(--line); border-radius: 16px; background: #121212; transition: border-color 0.3s, background 0.3s; }
+.faq-item.open { border-color: rgba(255,90,0,0.4); background: #15110f; }
+.faq-q {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  text-align: left; background: none; border: 0; cursor: pointer;
+  padding: 20px 22px; font-size: 1rem; font-weight: 600; letter-spacing: -0.01em;
+}
+.faq-icon {
+  flex: none; width: 26px; height: 26px; border-radius: 50%; position: relative;
+  background: rgba(255,255,255,0.06); transition: transform 0.45s var(--ease-spring), background 0.3s;
+}
+.faq-icon::before, .faq-icon::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.8px; border-radius: 2px;
+  background: var(--text); transform: translate(-50%, -50%);
+}
+.faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq-item.open .faq-icon { transform: rotate(135deg); background: var(--orange); }
+.faq-a {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--ease-out);
+}
+.faq-item.open .faq-a { grid-template-rows: 1fr; }
+.faq-a > div { overflow: hidden; }
+.faq-a p {
+  margin: 0; padding: 0 22px 22px; color: var(--muted); line-height: 1.7; font-size: 0.94rem;
+  opacity: 0; filter: blur(4px); transform: translateY(-6px);
+  transition: opacity 0.4s, filter 0.4s, transform 0.4s var(--ease-out);
+}
+.faq-item.open .faq-a p { opacity: 1; filter: blur(0); transform: none; transition-delay: 0.08s; }
+
+/* ============ CTA FINAL ============ */
+.final {
+  text-align: center; padding: clamp(48px, 7vw, 90px) 24px; border-radius: 32px;
+  position: relative; overflow: hidden; isolation: isolate;
+  background: radial-gradient(ellipse 70% 90% at 50% 120%, rgba(255,90,0,0.38), transparent 70%), #101010;
+  border: 1px solid var(--line-2);
+}
+.final h2 { font-size: clamp(2rem, 5vw, 3.6rem); max-width: 760px; margin: 0 auto 16px; }
+.final .lead { max-width: 560px; margin: 0 auto 32px; }
+.final .hero-actions { animation: none; }
 
 footer {
-  border-top: 1px solid #292929;
-  text-align: center;
-  padding: 28px 20px 40px;
-  color: #777;
-  font-size: 0.85rem;
-  line-height: 1.6;
+  border-top: 1px solid #1f1f1f; padding: 34px 22px calc(40px + env(safe-area-inset-bottom));
+  color: var(--dim); font-size: 0.84rem; line-height: 1.6;
+}
+.footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+.footer-inner img { height: 18px; width: auto; opacity: 0.85; }
+
+/* ============ BARRA FIXA MOBILE ============ */
+.mobile-bar {
+  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 900;
+  display: none; align-items: center; gap: 12px;
+  padding: 10px 10px 10px 18px; border-radius: 999px;
+  background: rgba(18,18,18,0.88); border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 16px 40px -10px rgba(0,0,0,0.9);
+  transform: translateY(140%); transition: transform 0.55s var(--ease-spring);
+}
+.mobile-bar.show { transform: translateY(0); }
+.mobile-bar .mb-text { flex: 1; min-width: 0; font-size: 0.8rem; color: var(--muted); line-height: 1.3; }
+.mobile-bar .mb-text b { display: block; color: var(--text); font-size: 0.9rem; }
+.mobile-bar .button { padding: 12px 18px; font-size: 0.88rem; }
+
+/* ClickSpark */
+.spark {
+  position: fixed; z-index: 2000; pointer-events: none; width: 2px; height: 10px; border-radius: 2px;
+  background: var(--orange-light); transform-origin: center;
+  animation: spark 0.5s var(--ease-out) forwards;
 }
 
-/* SISTEMA DE ANIMAÇÃO DE ROLAGEM */
+/* ============ TRANSIÇÕES DE ENTRADA (scroll) ============ */
 .js-motion .reveal:not(.visible) {
-  opacity: 0;
-  transform: translateY(34px) scale(0.97);
+  opacity: 0; filter: blur(10px);
+  transform: translateY(36px) scale(0.98);
 }
-
-.js-motion .section-heading.reveal:not(.visible) {
-  opacity: 0;
-  transform: translateX(-22px);
+.js-motion .reveal-clip:not(.visible) {
+  opacity: 0; clip-path: inset(18% 0 0 0 round 24px); transform: translateY(30px);
 }
-
-.js-motion .section-heading.reveal:not(.visible) .line {
-  transform: scaleX(0);
-}
-
-.reveal {
+.reveal, .reveal-clip {
   transition:
-    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.9s var(--ease-out),
+    transform 0.9s var(--ease-out),
+    filter 0.9s var(--ease-out),
+    clip-path 1.1s var(--ease-out),
+    border-color 0.45s, box-shadow 0.45s;
+}
+.reveal-clip.visible { clip-path: inset(0 0 0 0 round 24px); }
+.js-motion .kicker.reveal:not(.visible)::before { transform: scaleX(0); }
+.kicker::before { transform-origin: left; transition: transform 0.8s var(--ease-out) 0.2s; }
+
+/* ============ KEYFRAMES ============ */
+@keyframes blurIn { from { opacity: 0; filter: blur(12px); transform: translateY(18px); } to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes blurWord { from { opacity: 0; filter: blur(14px); transform: translateY(0.35em); } to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 0.6; } }
+@keyframes shine { from { background-position: 150% 0; } to { background-position: -150% 0; } }
+@keyframes gradMove { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,90,0,0.6); } 70% { box-shadow: 0 0 0 10px rgba(255,90,0,0); } 100% { box-shadow: 0 0 0 0 rgba(255,90,0,0); } }
+@keyframes spinBorder { to { --angle: 360deg; } }
+@keyframes scrollWheel { 0% { opacity: 1; transform: translateY(0); } 75% { opacity: 0; transform: translateY(12px); } 100% { opacity: 0; transform: translateY(0); } }
+@keyframes spark {
+  from { opacity: 1; transform: rotate(var(--r)) translateY(0) scaleY(1); }
+  to { opacity: 0; transform: rotate(var(--r)) translateY(-26px) scaleY(0.3); }
 }
 
-.section-heading .line {
-  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+/* ============ RESPONSIVO ============ */
+@media (max-width: 1020px) {
+  .nav-links { display: none; }
+  .four, .hours { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0) translateX(0) scale(1);
-}
-
-.section-heading.reveal.visible .line {
-  transform: scaleX(1);
-}
-
-@keyframes heroEnter {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes scrollWheel {
-  0% { opacity: 1; transform: translateY(0); }
-  75% { opacity: 0; transform: translateY(12px); }
-  100% { opacity: 0; transform: translateY(0); }
-}
-
 @media (max-width: 900px) {
-  .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .three > .card:last-child { grid-column: span 2; }
+  .three { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; }
+  .steps.three { max-width: none; grid-template-columns: 1fr; }
+  .portfolio { grid-template-columns: 1fr; text-align: center; }
+  .portfolio .kicker { justify-content: center; }
+  .extras { grid-template-columns: 1fr; }
+  .extras .terms { grid-column: auto; }
 }
-
 @media (max-width: 600px) {
-  .hero { min-height: 72svh; padding: 90px 17px 85px; }
-  main { padding: 55px 16px; }
-  .two, .three, .four { grid-template-columns: 1fr; }
-  .three > .card:last-child { grid-column: auto; }
+  :root { --nav-h: 60px; }
+  .nav-cta { display: none !important; }
+  .hero { padding: calc(var(--nav-h) + 28px) 16px 80px; }
+  .logo { margin-bottom: 26px; }
+  .hero-actions .button { width: 100%; }
+  .hero-stats { margin-top: 40px; }
+  .hero-stats div { padding: 14px 8px; }
+  .hero-stats small { font-size: 0.7rem; }
+  main { padding: 70px 16px 40px; }
+  section { margin-bottom: 90px; }
+  .four, .hours { grid-template-columns: 1fr; }
   .card { padding: 24px; }
-  .card .desc { min-height: 0; }
-  .capture { padding: 23px; }
-  .section-heading { align-items: flex-start; gap: 10px; }
-  section { margin-bottom: 70px; }
-  .package { min-height: 220px; }
+  .cats { justify-content: flex-start; padding: 0 12px; }
+  .cats a { padding: 8px 13px; font-size: 0.8rem; }
+  .mobile-bar { display: flex; }
+  footer { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+  .scroll-cue { display: none; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .logo, .divider, h1, .hero p, .scroll-cue, .scroll-cue span { animation: none !important; }
-  .reveal, .js-motion .reveal:not(.visible), .section-heading .line {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+  *, *::before, *::after { animation: none !important; }
+  .reveal, .reveal-clip, .js-motion .reveal:not(.visible), .js-motion .reveal-clip:not(.visible) {
+    opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; transition: none !important;
   }
-  .card, .button { transition: none !important; }
-}
-
-/* Serviços de Story Maker: informação adicional discreta e responsiva */
-.story-intro {
-  color: #bcbcbc;
-  max-width: 780px;
-  font-size: 0.96rem;
-  line-height: 1.75;
-  margin: -8px 0 26px;
-}
-.story-extras {
-  margin-top: 22px;
-  padding: 22px 25px;
-  background: rgba(255, 90, 0, 0.045);
-  border: 1px solid rgba(255, 90, 0, 0.19);
-  border-radius: 16px;
-}
-.story-extras p { margin: 0; color: #dedede; line-height: 1.75; font-size: 0.88rem; }
-.story-extras strong { color: #ffad65; }
-.story-extras .story-terms { margin-top: 9px; color: #a7a7a7; font-size: 0.8rem; }
-/* A classe reveal.visible não deve cancelar a elevação do hover */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .card.reveal.visible:hover { transform: translateY(-7px); }
+  .card, .button, .cats-pill, .faq-a, .faq-a p, .mobile-bar { transition: none !important; }
 }
 </style>
 </head>
 <body>
 
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-<div class="ambient" aria-hidden="true"></div>
 
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav" aria-label="Principal">
+  <a class="nav-logo" href="#hero" aria-label="SOZZĀ STUDIO — início"><img src="logo-sozza.png" alt="SOZZĀ STUDIO" width="86" height="22"></a>
+  <ul class="nav-links">
+    <li><a href="#pacotes">Pacotes</a></li>
+    <li><a href="#story-maker">Story Maker</a></li>
+    <li><a href="#captacao">Captação</a></li>
+    <li><a href="#edicao">Edição</a></li>
+    <li><a href="#design">Design</a></li>
+    <li><a href="#duvidas">Dúvidas</a></li>
+  </ul>
+  <a class="button nav-cta magnet spark-on" data-wa="Gostaria de um orçamento.">Pedir orçamento</a>
+</nav>
+
+<!-- ============ HERO ============ -->
 <header class="hero" id="hero">
   <div class="liquid-wrap" aria-hidden="true">
     <canvas id="liquidCanvas"></canvas>
@@ -520,364 +610,682 @@ footer {
   </div>
 
   <div class="hero-content" id="heroContent">
-    <img class="logo" src="logo-sozza.png" alt="SOZZĀ STUDIO" width="430" height="160">
-    <div class="divider"></div>
-    <h1>Investimento <span>Criativo</span></h1>
-    <p>Transparência e excelência em cada etapa do seu projeto audiovisual. Conheça nossas soluções em captação e edição.</p>
+    <img class="logo" src="logo-sozza.png" alt="SOZZĀ STUDIO" width="360" height="92">
+    <div class="eyebrow"><span class="dot" aria-hidden="true"></span><span class="shiny">Tabela de investimento 2026</span></div>
+    <h1 data-blur>Conteúdo que faz sua marca <span class="serif grad">ser lembrada.</span></h1>
+    <p class="hero-sub">Captação, edição, cobertura de eventos em tempo real e design para redes sociais — com valores claros, sem surpresa. Escolha o formato ideal e fale direto comigo.</p>
+    <div class="hero-actions">
+      <a class="button magnet spark-on" href="#pacotes">Ver valores <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="button ghost magnet spark-on" data-wa="Vim pelo site e gostaria de um orçamento.">
+        <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82s.7-2 .95-2.28c.25-.27.54-.34.72-.34l.52.01c.17.01.39-.06.61.47.24.56.79 1.94.86 2.08.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.89 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></svg>
+        Falar no WhatsApp
+      </a>
+    </div>
+    <div class="hero-stats" role="list">
+      <div role="listitem"><b>R$ <span class="count" data-to="55">55</span></b><small>arte de feed, a partir de</small></div>
+      <div role="listitem"><b>R$ <span class="count" data-to="140.83" data-dec="2">140,83</span></b><small>por vídeo no pacote Ouro</small></div>
+      <div role="listitem"><b><span class="count" data-to="48">48</span>h</b><small>entrega do Reels de evento</small></div>
+    </div>
   </div>
 
   <div class="scroll-cue" aria-hidden="true"><span></span></div>
 </header>
 
+<!-- ============ SUBNAV ============ -->
+<div class="cats" aria-label="Categorias">
+  <div class="cats-inner" id="cats">
+    <span class="cats-pill" id="catsPill" aria-hidden="true"></span>
+    <a href="#pacotes">Pacotes</a>
+    <a href="#story-maker">Story Maker</a>
+    <a href="#captacao">Captação</a>
+    <a href="#edicao">Edição</a>
+    <a href="#design">Design</a>
+  </div>
+</div>
+
 <main>
-  <section>
-    <div class="section-heading reveal"><div class="line"></div><h2>Captação <small>(sem edição)</small></h2></div>
-    <div class="card capture reveal">
-      <div class="grid two">
-        <div class="capture-item"><div><small>Tempo</small><b>Até 2 horas</b></div><span>R$ 300</span></div>
-        <div class="capture-item"><div><small>Tempo</small><b>Até 4 horas</b></div><span>R$ 500</span></div>
-        <div class="capture-item"><div><small>Tempo</small><b>Até 8 horas</b></div><span style="color:var(--orange)">R$ 850</span></div>
-        <div class="capture-item"><div><small>Extra</small><b>Hora adicional</b></div><span>R$ 120</span></div>
-      </div>
+
+  <!-- ============ PACOTES ============ -->
+  <section id="pacotes" aria-labelledby="t-pacotes" data-spy>
+    <div class="section-head">
+      <div class="kicker reveal">Captação + Edição</div>
+      <h2 id="t-pacotes" class="reveal">Pacotes completos: <span class="serif">eu gravo, eu edito.</span></h2>
+      <p class="lead reveal">A forma mais prática e econômica de manter seu perfil com conteúdo profissional. Quanto maior o pacote, menor o valor por vídeo.</p>
+    </div>
+    <div class="grid three">
+      <article class="card reveal">
+        <span class="tag">BRONZE</span>
+        <h3>4 vídeos</h3>
+        <p class="sub">Ideal para começar</p>
+        <ul class="features">
+          <li>Captação de até 2 horas</li>
+          <li>4 vídeos editados</li>
+        </ul>
+        <div class="price-wrap">
+          <p class="price-label">Investimento</p>
+          <div class="price"><small>R$</small><span class="count" data-to="690">690</span></div>
+          <p class="price-note">R$ 172,50 por vídeo</p>
+          <a class="button soft block spark-on" data-wa="Tenho interesse no Pacote Bronze (4 vídeos — R$ 690).">Quero o Bronze</a>
+        </div>
+      </article>
+      <article class="card featured reveal">
+        <span class="ribbon">MAIS POPULAR</span>
+        <span class="tag orange">PRATA</span>
+        <h3>8 vídeos</h3>
+        <p class="sub">Conteúdo para o mês inteiro</p>
+        <ul class="features">
+          <li>Captação de até 3 horas</li>
+          <li>8 vídeos editados</li>
+        </ul>
+        <div class="price-wrap">
+          <p class="price-label">Investimento</p>
+          <div class="price"><small>R$</small><span class="count" data-to="1190">1.190</span></div>
+          <p class="price-note"><b>R$ 148,75 por vídeo</b> · 14% a menos que o Bronze</p>
+          <a class="button block magnet spark-on" data-wa="Tenho interesse no Pacote Prata (8 vídeos — R$ 1.190).">Quero o Prata <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="card reveal">
+        <span class="tag">OURO</span>
+        <h3>12 vídeos</h3>
+        <p class="sub">Melhor custo por vídeo</p>
+        <ul class="features">
+          <li>Captação de até 4 horas</li>
+          <li>12 vídeos editados</li>
+        </ul>
+        <div class="price-wrap">
+          <p class="price-label">Investimento</p>
+          <div class="price"><small>R$</small><span class="count" data-to="1690">1.690</span></div>
+          <p class="price-note"><b>R$ 140,83 por vídeo</b> · 18% a menos que o Bronze</p>
+          <a class="button soft block spark-on" data-wa="Tenho interesse no Pacote Ouro (12 vídeos — R$ 1.690).">Quero o Ouro</a>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section>
-    <div class="section-heading reveal"><div class="line"></div><h2>Edição <small>(material do cliente)</small></h2></div>
+  <!-- ============ STORY MAKER ============ -->
+  <section id="story-maker" aria-labelledby="t-story" data-spy>
+    <div class="section-head">
+      <div class="kicker reveal">Cobertura em tempo real</div>
+      <h2 id="t-story" class="reveal">Story Maker: <span class="serif">seu evento no ar</span> enquanto acontece.</h2>
+      <p class="lead reveal">Registro dos principais momentos do evento, com fotos e vídeos verticais selecionados e publicados nos seus Stories praticamente em tempo real.</p>
+    </div>
+    <div class="grid three">
+      <article class="card reveal">
+        <span class="tag">ESSENCIAL</span>
+        <h3>Story Live</h3>
+        <p class="sub">Até 2 horas de cobertura</p>
+        <ul class="features">
+          <li>Captação vertical dos principais momentos</li>
+          <li>Stories publicados durante o evento</li>
+        </ul>
+        <div class="price-wrap">
+          <p class="price-label">Por evento</p>
+          <div class="price"><small>R$</small><span class="count" data-to="300">300</span></div>
+          <a class="button soft block spark-on" data-wa="Tenho interesse no Story Live (até 2h — R$ 300). Meu evento é no dia:">Reservar data</a>
+        </div>
+      </article>
+      <article class="card featured reveal">
+        <span class="ribbon">MAIS POPULAR</span>
+        <span class="tag orange">INTERMEDIÁRIO</span>
+        <h3>Story + Reels</h3>
+        <p class="sub">Até 3 horas de cobertura</p>
+        <ul class="features">
+          <li>Stories em tempo real</li>
+          <li>1 Reels com os melhores momentos</li>
+        </ul>
+        <div class="price-wrap">
+          <p class="price-label">Por evento</p>
+          <div class="price"><small>R$</small><span class="count" data-to="490">490</span></div>
+          <a class="button block magnet spark-on" data-wa="Tenho interesse no Story + Reels (até 3h — R$ 490). Meu evento é no dia:">Reservar data <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="card reveal">
+        <span class="tag">COMPLETO</span>
+        <h3>Story Experience</h3>
+        <p class="sub">Até 5 horas de cobertura</p>
+        <ul class="features">
+          <li>Cobertura de momentos e bastidores</li>
+          <li>Stories em tempo real</li>
+          <li>1 Reels de encerramento</li>
+        </ul>
+        <div class="price-wrap">
+          <p class="price-label">Por evento</p>
+          <div class="price"><small>R$</small><span class="count" data-to="790">790</span></div>
+          <a class="button soft block spark-on" data-wa="Tenho interesse no Story Experience (até 5h — R$ 790). Meu evento é no dia:">Reservar data</a>
+        </div>
+      </article>
+    </div>
+    <div class="extras reveal">
+      <h3>Avulsos</h3>
+      <div class="chips">
+        <span class="chip">Story Maker <b>R$ 130/h</b> <span style="color:var(--dim)">(mín. 2h)</span></span>
+        <span class="chip">Reels resumo <b>R$ 250</b></span>
+        <span class="chip">Hora adicional <b>R$ 120</b></span>
+      </div>
+      <p class="terms">Publicações durante o evento mediante acesso autorizado ao perfil e conexão disponível. Reels entregue em até 48 horas, com uma rodada de ajustes. Deslocamentos não inclusos e orçados conforme o local.</p>
+    </div>
+  </section>
+
+  <!-- ============ CAPTAÇÃO ============ -->
+  <section id="captacao" aria-labelledby="t-cap" data-spy>
+    <div class="section-head">
+      <div class="kicker reveal">Só captação · sem edição</div>
+      <h2 id="t-cap" class="reveal">Captação <span class="serif">por hora.</span></h2>
+      <p class="lead reveal">Você recebe o material bruto, pronto para o seu editor. Quanto mais horas, menor o valor por hora.</p>
+    </div>
+    <div class="hours">
+      <article class="card hour-card reveal">
+        <p class="h-title"><b>2</b><span>horas</span></p>
+        <p class="h-desc">Gravações rápidas e pontuais</p>
+        <div class="price-wrap">
+          <div class="price"><small>R$</small><span class="count" data-to="300">300</span></div>
+          <span class="per-hour"><b>R$ 150</b> / hora</span>
+        </div>
+      </article>
+      <article class="card hour-card reveal">
+        <p class="h-title"><b>4</b><span>horas</span></p>
+        <p class="h-desc">Meio período de gravação</p>
+        <div class="price-wrap">
+          <div class="price"><small>R$</small><span class="count" data-to="500">500</span></div>
+          <span class="per-hour"><b>R$ 125</b> / hora</span>
+        </div>
+      </article>
+      <article class="card hour-card featured best reveal">
+        <span class="ribbon">MELHOR VALOR</span>
+        <p class="h-title"><b>8</b><span>horas</span></p>
+        <p class="h-desc">Diária completa</p>
+        <div class="price-wrap">
+          <div class="price"><small>R$</small><span class="count" data-to="850">850</span></div>
+          <span class="per-hour"><b>R$ 106,25</b> / hora</span>
+        </div>
+      </article>
+      <article class="card hour-card reveal">
+        <p class="h-title"><b>+1</b><span>hora</span></p>
+        <p class="h-desc">Hora adicional a qualquer opção</p>
+        <div class="price-wrap">
+          <div class="price"><small>R$</small><span class="count" data-to="120">120</span></div>
+          <span class="per-hour">por hora extra</span>
+        </div>
+      </article>
+    </div>
+    <div style="margin-top:22px" class="reveal">
+      <a class="button soft spark-on" data-wa="Tenho interesse em captação (sem edição). Preciso de aproximadamente __ horas.">Agendar captação <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- ============ EDIÇÃO ============ -->
+  <section id="edicao" aria-labelledby="t-ed" data-spy>
+    <div class="section-head">
+      <div class="kicker reveal">Material do cliente</div>
+      <h2 id="t-ed" class="reveal">Edição: você grava, <span class="serif">eu dou vida.</span></h2>
+      <p class="lead reveal">Envie seu material e escolha o nível de acabamento. Valores por vídeo.</p>
+    </div>
     <div class="grid three">
       <article class="card reveal">
         <span class="tag">BRONZE</span>
         <h3>Básica</h3>
-        <p>Por vídeo</p>
         <p class="desc">Cortes limpos, transições simples e tratamento de cor padrão.</p>
-        <p class="price-label">Valor por vídeo</p>
-        <div class="price">R$ 100</div>
+        <div class="price-wrap">
+          <p class="price-label">Por vídeo</p>
+          <div class="price"><small>R$</small><span class="count" data-to="100">100</span></div>
+          <a class="button soft block spark-on" data-wa="Tenho interesse na Edição Básica (R$ 100 por vídeo).">Quero essa edição</a>
+        </div>
       </article>
-      <article class="card reveal">
+      <article class="card featured reveal">
+        <span class="ribbon">RECOMENDADA</span>
         <span class="tag orange">PRATA</span>
-        <h3 style="color:var(--orange)">Intermediária</h3>
-        <p>Por vídeo</p>
+        <h3>Intermediária</h3>
         <p class="desc">Lettering dinâmico, sound design, color grading e efeitos.</p>
-        <p class="price-label">Valor por vídeo</p>
-        <div class="price">R$ 160</div>
+        <div class="price-wrap">
+          <p class="price-label">Por vídeo</p>
+          <div class="price"><small>R$</small><span class="count" data-to="160">160</span></div>
+          <a class="button block magnet spark-on" data-wa="Tenho interesse na Edição Intermediária (R$ 160 por vídeo).">Quero essa edição <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
       </article>
       <article class="card reveal">
         <span class="tag">OURO</span>
         <h3>Elaborada</h3>
-        <p>Por vídeo</p>
         <p class="desc">Motion graphics, efeitos complexos, trilha mixada e máxima retenção.</p>
-        <p class="price-label">Valor por vídeo</p>
-        <div class="price">R$ 250</div>
+        <div class="price-wrap">
+          <p class="price-label">Por vídeo</p>
+          <div class="price"><small>R$</small><span class="count" data-to="250">250</span></div>
+          <a class="button soft block spark-on" data-wa="Tenho interesse na Edição Elaborada (R$ 250 por vídeo).">Quero essa edição</a>
+        </div>
       </article>
     </div>
   </section>
 
-  <section>
-    <div class="section-heading reveal"><div class="line"></div><h2>Pacotes Completos <small>(Captação + Edição)</small></h2></div>
-    <div class="grid three">
-      <article class="card package reveal">
-        <div>
-          <h3>Bronze</h3>
-          <p>4 Vídeos</p>
-          <div class="feature"><span class="check">✓</span> Captação</div>
-          <div class="feature"><span class="check">✓</span> Até 2h</div>
-        </div>
-        <div class="bottom"><div class="price">R$ 690</div></div>
-      </article>
-      <article class="card package featured reveal">
-        <div class="ribbon">POPULAR</div>
-        <div>
-          <h3>Prata</h3>
-          <p>8 Vídeos</p>
-          <div class="feature"><span class="check">✓</span> Captação</div>
-          <div class="feature"><span class="check">✓</span> Até 3h</div>
-        </div>
-        <div class="bottom"><div class="price">R$ 1.190</div></div>
-      </article>
-      <article class="card package reveal">
-        <div>
-          <h3>Ouro</h3>
-          <p>12 Vídeos</p>
-          <div class="feature"><span class="check">✓</span> Captação</div>
-          <div class="feature"><span class="check">✓</span> Até 4h</div>
-        </div>
-        <div class="bottom"><div class="price">R$ 1.690</div></div>
-      </article>
+  <!-- ============ DESIGN ============ -->
+  <section id="design" aria-labelledby="t-design" data-spy>
+    <div class="section-head">
+      <div class="kicker reveal">Feed · Anúncios · Publicidade · Vetores</div>
+      <h2 id="t-design" class="reveal">Design que <span class="serif">para o scroll.</span></h2>
+      <p class="lead reveal">Artes para redes sociais e campanhas, do post único à identidade visual completa da sua marca.</p>
     </div>
-  </section>
-
-  <!-- STORY MAKER: cobertura em tempo real + pacotes com Reels -->
-  <section id="story-maker" aria-labelledby="story-maker-title">
-    <div class="section-heading reveal"><div class="line"></div><h2 id="story-maker-title">Story Maker <small>(Cobertura em Tempo Real)</small></h2></div>
-    <p class="story-intro reveal">Registro dos principais momentos do evento, com fotos e vídeos verticais selecionados e publicados nos Stories do cliente praticamente em tempo real.</p>
-    <div class="grid three">
-      <article class="card package reveal">
-        <div>
-          <span class="tag">ESSENCIAL</span>
-          <h3>Story Live</h3>
-          <p>Até 2 horas de cobertura</p>
-          <div class="feature"><span class="check">✓</span> Captação vertical dos principais momentos</div>
-          <div class="feature"><span class="check">✓</span> Stories publicados durante o evento</div>
-        </div>
-        <div class="bottom"><p class="price-label">Por evento</p><div class="price">R$ 300</div></div>
-      </article>
-      <article class="card package featured reveal">
-        <div class="ribbon">POPULAR</div>
-        <div>
-          <span class="tag orange">INTERMEDIÁRIO</span>
-          <h3>Story + Reels</h3>
-          <p>Até 3 horas de cobertura</p>
-          <div class="feature"><span class="check">✓</span> Stories em tempo real</div>
-          <div class="feature"><span class="check">✓</span> 1 Reels com os melhores momentos</div>
-        </div>
-        <div class="bottom"><p class="price-label">Por evento</p><div class="price">R$ 490</div></div>
-      </article>
-      <article class="card package reveal">
-        <div>
-          <span class="tag">COMPLETO</span>
-          <h3>Story Experience</h3>
-          <p>Até 5 horas de cobertura</p>
-          <div class="feature"><span class="check">✓</span> Cobertura de momentos e bastidores</div>
-          <div class="feature"><span class="check">✓</span> Stories em tempo real</div>
-          <div class="feature"><span class="check">✓</span> 1 Reels de encerramento</div>
-        </div>
-        <div class="bottom"><p class="price-label">Por evento</p><div class="price">R$ 790</div></div>
-      </article>
-    </div>
-    <div class="story-extras reveal">
-      <p><strong>Serviços avulsos:</strong> Story Maker R$ 130/h (contratação mínima de 2 horas) · Reels resumo R$ 250 · Hora adicional aos pacotes R$ 120.</p>
-      <p class="story-terms">Publicações durante o evento mediante acesso autorizado ao perfil e conexão disponível. Reels entregue em até 48 horas, com uma rodada de ajustes. Deslocamentos não inclusos e orçados conforme o local.</p>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-heading reveal"><div class="line"></div><h2>Design <small>(Artes de Feed, Anúncios, Publicidades e Vetores)</small></h2></div>
     <div class="grid four">
       <article class="card reveal">
         <span class="tag">UNIDADE</span>
         <h3>Card Estático</h3>
-        <p class="desc">Arte estática em alta resolução ideal para posts únicos no feed, anúncios ou comunicados.</p>
-        <p class="price-label">Valor por arte</p>
-        <div class="price">R$ 55</div>
+        <p class="desc">Arte em alta resolução para posts únicos no feed, anúncios ou comunicados.</p>
+        <div class="price-wrap">
+          <p class="price-label">Por arte</p>
+          <div class="price"><small>R$</small><span class="count" data-to="55">55</span></div>
+          <a class="button soft block spark-on" data-wa="Tenho interesse em Card Estático (R$ 55 por arte).">Pedir arte</a>
+        </div>
       </article>
       <article class="card reveal">
         <span class="tag">CARROSSEL</span>
         <h3>Carrossel</h3>
-        <p class="desc">Conteúdo denso e engajador formatado em uma sequência de até 10 artes conectadas.</p>
-        <p style="color:var(--orange)">+ R$ 20,00 por pág. adicional</p>
-        <p class="price-label">Até 10 páginas</p>
-        <div class="price">R$ 90</div>
+        <p class="desc">Conteúdo engajador em uma sequência de até 10 artes conectadas.</p>
+        <div class="price-wrap">
+          <p class="price-label">Até 10 páginas</p>
+          <div class="price"><small>R$</small><span class="count" data-to="90">90</span></div>
+          <p class="price-note"><b>+ R$ 20</b> por página adicional</p>
+          <a class="button soft block spark-on" data-wa="Tenho interesse em Carrossel (R$ 90 até 10 páginas).">Pedir carrossel</a>
+        </div>
       </article>
       <article class="card reveal">
         <span class="tag">ANIMAÇÃO</span>
-        <h3 style="color:var(--orange)">Motion</h3>
-        <p class="desc">Arte animada dinamicamente para anúncios e redes sociais, gerando maior retenção.</p>
-        <p style="color:var(--orange)">Vídeos de até 20s</p>
-        <p class="price-label">Por animação</p>
-        <div class="price">R$ 80</div>
+        <h3>Motion</h3>
+        <p class="desc">Arte animada para anúncios e redes sociais, gerando maior retenção.</p>
+        <div class="price-wrap">
+          <p class="price-label">Por animação · até 20s</p>
+          <div class="price"><small>R$</small><span class="count" data-to="80">80</span></div>
+          <a class="button soft block spark-on" data-wa="Tenho interesse em Motion (R$ 80 por animação).">Pedir motion</a>
+        </div>
       </article>
-      <article class="card reveal">
+      <article class="card featured reveal">
         <span class="tag orange">BRANDING</span>
-        <h3>Id. Visual</h3>
-        <p class="desc">Criação completa do universo visual da sua marca (logo, tipografia, paleta, manual).</p>
-        <p class="price-label">Valor inicial</p>
-        <div class="price orange">R$ 800</div>
+        <h3>Identidade Visual</h3>
+        <p class="desc">O universo visual completo da sua marca: logo, tipografia, paleta e manual.</p>
+        <div class="price-wrap">
+          <p class="price-label">A partir de</p>
+          <div class="price"><small>R$</small><span class="count" data-to="800">800</span></div>
+          <a class="button block magnet spark-on" data-wa="Tenho interesse em Identidade Visual (a partir de R$ 800).">Criar minha marca</a>
+        </div>
       </article>
     </div>
   </section>
 
-  <section class="reveal">
-    <div class="cta">
-      <h2>Quer ver alguns dos meus trabalhos?</h2>
-      <p>Confira meu portfólio e veja na prática o resultado dos serviços oferecidos.</p>
-      <a class="button" href="https://drive.google.com/drive/folders/1hsSgcJYankhfVgMFHnEutG4YPkPgWXOG?usp=sharing" target="_blank" rel="noopener noreferrer">Clique Aqui ↗</a>
+  <!-- ============ COMO FUNCIONA ============ -->
+  <section aria-labelledby="t-como">
+    <div class="section-head">
+      <div class="kicker reveal">Simples assim</div>
+      <h2 id="t-como" class="reveal">Como funciona</h2>
+    </div>
+    <div class="grid three steps">
+      <article class="card step reveal">
+        <div class="step-num">01</div>
+        <h3>Escolha o serviço</h3>
+        <p>Veja os valores acima e escolha o pacote ou serviço que mais combina com o seu momento.</p>
+      </article>
+      <article class="card step reveal">
+        <div class="step-num">02</div>
+        <h3>Chame no WhatsApp</h3>
+        <p>Clique em qualquer botão: a mensagem já vai com o serviço escolhido. A gente alinha data, local e detalhes.</p>
+      </article>
+      <article class="card step reveal">
+        <div class="step-num">03</div>
+        <h3>Receba seu conteúdo</h3>
+        <p>Gravação, edição e entrega do material pronto para publicar e fazer sua marca crescer.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ PORTFÓLIO ============ -->
+  <section aria-labelledby="t-port">
+    <div class="portfolio reveal-clip">
+      <div>
+        <div class="kicker">Portfólio</div>
+        <h2 id="t-port">Veja na prática <span class="serif">o resultado.</span></h2>
+        <p class="lead">Confira alguns dos trabalhos já entregues e sinta o padrão de qualidade antes de fechar.</p>
+      </div>
+      <div class="portfolio-side">
+        <div class="reel-stack" aria-hidden="true"><div class="reel"></div><div class="reel"></div><div class="reel"></div></div>
+        <a class="button magnet spark-on" href="https://drive.google.com/drive/folders/1hsSgcJYankhfVgMFHnEutG4YPkPgWXOG?usp=sharing" target="_blank" rel="noopener noreferrer">Abrir portfólio <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="duvidas" aria-labelledby="t-faq">
+    <div class="section-head">
+      <div class="kicker reveal">Dúvidas frequentes</div>
+      <h2 id="t-faq" class="reveal">Antes de fechar</h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Qual a diferença entre o pacote completo e contratar só captação ou só edição?<span class="faq-icon" aria-hidden="true"></span></button>
+        <div class="faq-a"><div><p>No pacote completo eu cuido de tudo: gravo e entrego os vídeos editados, com um valor por vídeo menor. Se você já tem quem grave ou edite, pode contratar só a captação (material bruto, por hora) ou só a edição (por vídeo, a partir do seu material).</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Como funciona o Story Maker no meu evento?<span class="faq-icon" aria-hidden="true"></span></button>
+        <div class="faq-a"><div><p>Eu registro os principais momentos em formato vertical e publico nos Stories do seu perfil durante o evento. Para isso é preciso acesso autorizado ao perfil e conexão de internet disponível no local.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Em quanto tempo recebo o Reels do evento?<span class="faq-icon" aria-hidden="true"></span></button>
+        <div class="faq-a"><div><p>O Reels é entregue em até 48 horas após o evento, com uma rodada de ajustes inclusa.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">O deslocamento está incluso?<span class="faq-icon" aria-hidden="true"></span></button>
+        <div class="faq-a"><div><p>Deslocamentos não estão inclusos e são orçados conforme o local. É só me mandar o endereço no WhatsApp que eu passo o valor.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Preciso de algo que não está na tabela. E agora?<span class="faq-icon" aria-hidden="true"></span></button>
+        <div class="faq-a"><div><p>Sem problema! Os valores são uma referência e podem ser combinados. Me conte o que você precisa e eu monto um orçamento personalizado.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA FINAL ============ -->
+  <section class="final reveal-clip" aria-labelledby="t-final">
+    <h2 id="t-final">Vamos tirar sua ideia <span class="serif grad">do papel?</span></h2>
+    <p class="lead">Me chama no WhatsApp, conta o que você precisa e eu te respondo com um orçamento sob medida.</p>
+    <div class="hero-actions">
+      <a class="button magnet spark-on" data-wa="Vim pelo site e gostaria de um orçamento.">
+        <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82s.7-2 .95-2.28c.25-.27.54-.34.72-.34l.52.01c.17.01.39-.06.61.47.24.56.79 1.94.86 2.08.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.89 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></svg>
+        Pedir meu orçamento
+      </a>
+      <a class="button ghost" href="#pacotes">Rever valores</a>
     </div>
   </section>
 </main>
 
-<footer>© 2026 SOZZĀ STUDIO. Valores sujeitos a alteração. Entre em contato para orçamentos personalizados.</footer>
+<footer>
+  <div class="footer-inner">
+    <img src="logo-sozza.png" alt="SOZZĀ STUDIO" width="70" height="18">
+    <span>© 2026 SOZZĀ STUDIO · Valores sujeitos a alteração. Orçamentos personalizados sob consulta.</span>
+  </div>
+</footer>
+
+<!-- Barra fixa no celular -->
+<div class="mobile-bar" id="mobileBar">
+  <div class="mb-text"><b>Pacotes a partir de R$ 690</b>Orçamento rápido pelo WhatsApp</div>
+  <a class="button spark-on" data-wa="Vim pelo site e gostaria de um orçamento.">Orçamento</a>
+</div>
 
 <script>
-(function() {
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* =========================================================
+   CONFIGURAÇÃO — coloque aqui o seu WhatsApp
+   Formato: código do país + DDD + número, só dígitos.
+   Ex.: '5583999998888'
+   ========================================================= */
+const CONFIG = {
+  whatsapp: '',
+  saudacao: 'Olá, SOZZĀ! '
+};
 
-  /* 1. FUNDO LIQUID ORGÂNICO INTERATIVO (CANVAS) */
+(function () {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* ---------- 0. LINKS DE WHATSAPP COM MENSAGEM PRONTA ---------- */
+  document.querySelectorAll('[data-wa]').forEach((a) => {
+    const text = encodeURIComponent(CONFIG.saudacao + a.dataset.wa);
+    const num = (CONFIG.whatsapp || '').replace(/\D/g, '');
+    a.href = num ? `https://wa.me/${num}?text=${text}` : `https://wa.me/?text=${text}`;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+  });
+
+  /* ---------- 1. BLUR TEXT no título ---------- */
+  document.querySelectorAll('[data-blur]').forEach((el) => {
+    if (prefersReduced) return;
+    let i = 0;
+    const wrap = (node) => {
+      [...node.childNodes].forEach((child) => {
+        if (child.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const s = document.createElement('span');
+            s.className = 'blur-word';
+            s.style.setProperty('--i', i++);
+            s.textContent = part;
+            frag.appendChild(s);
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === 1) {
+          if (child.classList.contains('grad')) {
+            // mantém o gradiente contínuo: anima o span inteiro
+            child.classList.add('blur-word');
+            child.style.setProperty('--i', i++);
+          } else wrap(child);
+        }
+      });
+    };
+    el.setAttribute('aria-label', el.textContent.trim());
+    wrap(el);
+  });
+
+  /* ---------- 2. FUNDO LÍQUIDO (canvas) ---------- */
   const canvas = document.getElementById('liquidCanvas');
   const hero = document.getElementById('hero');
   if (canvas && hero) {
     const ctx = canvas.getContext('2d');
     let width = 0, height = 0;
     const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, active: false };
-
     const blobs = [
       { bx: 0.22, by: 0.30, rx: 0.28, ry: 0.24, sx: 0.00055, sy: 0.00042, px: 0.4, py: 1.1, r: 0.34, c1: '#ff9e4f', c2: '#ff5a00', c3: 'rgba(130, 32, 0, 0)' },
       { bx: 0.78, by: 0.68, rx: 0.30, ry: 0.25, sx: 0.00048, sy: 0.00060, px: 2.1, py: 0.5, r: 0.38, c1: '#ffb36b', c2: '#ff5a00', c3: 'rgba(120, 28, 0, 0)' },
       { bx: 0.52, by: 0.46, rx: 0.24, ry: 0.22, sx: 0.00072, sy: 0.00050, px: 4.0, py: 2.3, r: 0.27, c1: '#ff6f24', c2: '#d93d00', c3: 'rgba(90, 18, 0, 0)' },
       { bx: 0.35, by: 0.75, rx: 0.26, ry: 0.20, sx: 0.00040, sy: 0.00065, px: 1.5, py: 3.8, r: 0.25, c1: '#ff8533', c2: '#9e2b00', c3: 'rgba(60, 10, 0, 0)' }
     ];
-
     function resize() {
       const rect = hero.getBoundingClientRect();
-      // Renderiza em escala reduzida (0.5) porque o blur CSS suaviza tudo e garante 60fps leves
       width = canvas.width = Math.max(300, Math.floor(rect.width * 0.5));
       height = canvas.height = Math.max(250, Math.floor(rect.height * 0.5));
     }
-
     window.addEventListener('resize', resize, { passive: true });
     resize();
-
     hero.addEventListener('pointermove', (e) => {
       const rect = hero.getBoundingClientRect();
       pointer.tx = (e.clientX - rect.left) / rect.width;
       pointer.ty = (e.clientY - rect.top) / rect.height;
       pointer.active = true;
     }, { passive: true });
+    hero.addEventListener('pointerleave', () => { pointer.active = false; pointer.tx = 0.5; pointer.ty = 0.5; }, { passive: true });
 
-    hero.addEventListener('pointerleave', () => {
-      pointer.active = false;
-      pointer.tx = 0.5;
-      pointer.ty = 0.5;
-    }, { passive: true });
-
-    let rafId = null;
-    let heroVisible = true;
-
-    const heroObserver = new IntersectionObserver((entries) => {
+    let rafId = null, heroVisible = true;
+    new IntersectionObserver((entries) => {
       heroVisible = entries[0].isIntersecting;
       if (heroVisible && !rafId && !prefersReduced) rafId = requestAnimationFrame(render);
-    }, { threshold: 0 });
-    heroObserver.observe(hero);
+    }).observe(hero);
 
     function render(t) {
-      if (!heroVisible) {
-        rafId = null;
-        return;
-      }
-
+      if (!heroVisible) { rafId = null; return; }
       pointer.x += (pointer.tx - pointer.x) * 0.045;
       pointer.y += (pointer.ty - pointer.y) * 0.045;
-
       ctx.globalCompositeOperation = 'source-over';
       ctx.fillStyle = '#090605';
       ctx.fillRect(0, 0, width, height);
-
       ctx.globalCompositeOperation = 'screen';
       const baseDim = Math.max(width, height);
-
       for (let i = 0; i < blobs.length; i++) {
         const b = blobs[i];
         const waveX = Math.sin(t * b.sx + b.px) * b.rx + Math.cos(t * b.sx * 0.6 + b.py) * 0.06;
         const waveY = Math.cos(t * b.sy + b.py) * b.ry + Math.sin(t * b.sy * 0.7 + b.px) * 0.06;
-
-        // Atração orgânica sutil pelo cursor
         const pull = pointer.active ? (0.09 - i * 0.015) : 0;
         const cx = (b.bx + waveX + (pointer.x - 0.5) * pull) * width;
         const cy = (b.by + waveY + (pointer.y - 0.5) * pull) * height;
         const radius = baseDim * b.r * (1 + Math.sin(t * 0.0008 + i) * 0.08);
-
         const grad = ctx.createRadialGradient(cx, cy, radius * 0.05, cx, cy, radius);
-        grad.addColorStop(0, b.c1);
-        grad.addColorStop(0.42, b.c2);
-        grad.addColorStop(1, b.c3);
-
+        grad.addColorStop(0, b.c1); grad.addColorStop(0.42, b.c2); grad.addColorStop(1, b.c3);
         ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.fill();
       }
-
-      // Gota fluida que acompanha o cursor suavemente
       if (!prefersReduced) {
-        const mx = pointer.x * width;
-        const my = pointer.y * height;
-        const mr = baseDim * 0.22;
-        const mGrad = ctx.createRadialGradient(mx, my, 0, mx, my, mr);
-        mGrad.addColorStop(0, 'rgba(255, 145, 65, 0.42)');
-        mGrad.addColorStop(0.5, 'rgba(255, 90, 0, 0.16)');
-        mGrad.addColorStop(1, 'rgba(255, 90, 0, 0)');
-        ctx.fillStyle = mGrad;
-        ctx.beginPath();
-        ctx.arc(mx, my, mr, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      if (!prefersReduced) {
+        const mx = pointer.x * width, my = pointer.y * height, mr = baseDim * 0.22;
+        const g = ctx.createRadialGradient(mx, my, 0, mx, my, mr);
+        g.addColorStop(0, 'rgba(255, 145, 65, 0.42)');
+        g.addColorStop(0.5, 'rgba(255, 90, 0, 0.16)');
+        g.addColorStop(1, 'rgba(255, 90, 0, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
         rafId = requestAnimationFrame(render);
       }
     }
-
-    if (prefersReduced) {
-      render(1200);
-    } else {
-      rafId = requestAnimationFrame(render);
-    }
+    if (prefersReduced) render(1200); else rafId = requestAnimationFrame(render);
   }
 
-  /* 2. ANIMAÇÕES DE ROLAGEM + PARALLAX + PROGRESS BAR */
+  /* ---------- 3. SCROLL: progresso, nav, parallax, barra mobile ---------- */
   const progressBar = document.getElementById('scrollProgress');
   const heroContent = document.getElementById('heroContent');
-
+  const nav = document.getElementById('nav');
+  const mobileBar = document.getElementById('mobileBar');
+  const finalSection = document.querySelector('.final');
+  let ticking = false;
   function onScroll() {
-    const scrollY = window.scrollY || window.pageYOffset;
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-
-    if (progressBar && maxScroll > 0) {
-      const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
-      progressBar.style.transform = `scaleX(${progress})`;
+    ticking = false;
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max > 0) progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max))})`;
+    nav.classList.toggle('scrolled', y > 20);
+    const heroH = hero.offsetHeight;
+    if (!prefersReduced && y <= heroH) {
+      const r = y / heroH;
+      heroContent.style.transform = `translate3d(0, ${y * 0.25}px, 0) scale(${1 - r * 0.05})`;
+      heroContent.style.opacity = String(Math.max(0, 1 - r * 1.3));
     }
-
-    if (heroContent && hero && !prefersReduced) {
-      const heroH = hero.offsetHeight;
-      if (scrollY <= heroH) {
-        const ratio = scrollY / heroH;
-        heroContent.style.transform = `translate3d(0, ${scrollY * 0.28}px, 0) scale(${1 - ratio * 0.06})`;
-        heroContent.style.opacity = String(Math.max(0, 1 - ratio * 1.35));
-      }
-    }
+    const finalTop = finalSection.getBoundingClientRect().top;
+    mobileBar.classList.toggle('show', y > heroH * 0.7 && finalTop > window.innerHeight * 0.6);
   }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  /* 3. REVEAL EM CASCATA (STAGGER POR GRADE) */
-  document.querySelectorAll('.grid').forEach((grid) => {
-    const cards = grid.querySelectorAll('.reveal');
-    cards.forEach((card, idx) => {
-      card.style.transitionDelay = `${idx * 100}ms`;
+  /* ---------- 4. SUBNAV com pílula deslizante (scroll-spy) ---------- */
+  const cats = document.getElementById('cats');
+  const pill = document.getElementById('catsPill');
+  const catLinks = [...cats.querySelectorAll('a')];
+  function movePill(link) {
+    catLinks.forEach((l) => l.classList.toggle('active', l === link));
+    if (!link) { pill.style.opacity = '0'; return; }
+    pill.style.opacity = '1';
+    pill.style.width = link.offsetWidth + 'px';
+    pill.style.transform = `translateX(${link.offsetLeft}px)`;
+    const target = link.offsetLeft - cats.clientWidth / 2 + link.offsetWidth / 2;
+    cats.scrollTo({ left: target, behavior: prefersReduced ? 'auto' : 'smooth' });
+  }
+  const spySections = [...document.querySelectorAll('[data-spy]')];
+  function spy() {
+    const line = window.innerHeight * 0.35;
+    let current = null;
+    spySections.forEach((s) => {
+      const r = s.getBoundingClientRect();
+      if (r.top <= line && r.bottom > line) current = s;
     });
-  });
+    const link = current ? catLinks.find((l) => l.getAttribute('href') === '#' + current.id) : null;
+    if (link !== spy.last) { spy.last = link; movePill(link); }
+  }
+  window.addEventListener('scroll', () => requestAnimationFrame(spy), { passive: true });
+  window.addEventListener('resize', () => { spy.last = undefined; spy(); }, { passive: true });
+  spy();
 
-  const targets = [...document.querySelectorAll('.reveal')];
-  if ('IntersectionObserver' in window && !prefersReduced) {
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
-
-    targets.forEach((el) => observer.observe(el));
-    document.documentElement.classList.add('js-motion');
-
-    // Garantia de exibição caso algo já esteja na dobra inicial
-    setTimeout(() => {
-      targets.forEach((el) => {
-        if (!el.classList.contains('visible') && el.getBoundingClientRect().top < window.innerHeight) {
-          el.classList.add('visible');
-        }
-      });
-    }, 900);
+  /* ---------- 5. COUNT UP nos preços ---------- */
+  const fmt = (n, dec) => n.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  function countUp(el) {
+    const to = parseFloat(el.dataset.to);
+    const dec = parseInt(el.dataset.dec || '0', 10);
+    if (prefersReduced) { el.textContent = fmt(to, dec); return; }
+    const dur = 1400, start = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      const e = 1 - Math.pow(1 - p, 4);
+      el.textContent = fmt(to * e, dec);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   }
 
-  /* 4. LUZ INTERATIVA NOS CARDS */
+  /* ---------- 6. REVEAL em cascata ---------- */
+  document.querySelectorAll('.grid, .hours, .faq, .section-head').forEach((group) => {
+    group.querySelectorAll(':scope > .reveal').forEach((el, idx) => {
+      el.style.transitionDelay = `${idx * 90}ms`;
+    });
+  });
+  const counters = [...document.querySelectorAll('.count')];
+  const targets = [...document.querySelectorAll('.reveal, .reveal-clip')];
+  if ('IntersectionObserver' in window && !prefersReduced) {
+    document.documentElement.classList.add('js-motion');
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target);
+        // libera o delay depois da entrada para o hover ficar instantâneo
+        setTimeout(() => { entry.target.style.transitionDelay = ''; }, 1400);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach((el) => io.observe(el));
+
+    const co = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        obs.unobserve(entry.target);
+        const delay = entry.target.closest('.hero') ? 1100 : 150;
+        setTimeout(() => countUp(entry.target), delay);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach((c) => { c.textContent = fmt(0, parseInt(c.dataset.dec || '0', 10)); co.observe(c); });
+  } else {
+    targets.forEach((el) => el.classList.add('visible'));
+  }
+
+  /* ---------- 7. SPOTLIGHT nos cards ---------- */
   document.querySelectorAll('.card').forEach((card) => {
     card.addEventListener('pointermove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
     }, { passive: true });
+  });
+
+  /* ---------- 8. MAGNET nos botões principais ---------- */
+  if (finePointer && !prefersReduced) {
+    document.querySelectorAll('.magnet').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width / 2) * 0.22;
+        const y = (e.clientY - r.top - r.height / 2) * 0.32;
+        btn.style.setProperty('--bx', `${x}px`);
+        btn.style.setProperty('--by', `${y}px`);
+      });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.setProperty('--bx', '0px');
+        btn.style.setProperty('--by', '0px');
+      });
+    });
+  }
+
+  /* ---------- 9. CLICK SPARK ---------- */
+  if (!prefersReduced) {
+    document.querySelectorAll('.spark-on').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        for (let i = 0; i < 8; i++) {
+          const s = document.createElement('span');
+          s.className = 'spark';
+          s.style.left = e.clientX - 1 + 'px';
+          s.style.top = e.clientY - 5 + 'px';
+          s.style.setProperty('--r', `${i * 45}deg`);
+          document.body.appendChild(s);
+          setTimeout(() => s.remove(), 520);
+        }
+      });
+    });
+  }
+
+  /* ---------- 10. FAQ ---------- */
+  document.querySelectorAll('.faq-item').forEach((item) => {
+    const q = item.querySelector('.faq-q');
+    q.addEventListener('click', () => {
+      const open = !item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach((o) => {
+        if (o !== item) { o.classList.remove('open'); o.querySelector('.faq-q').setAttribute('aria-expanded', 'false'); }
+      });
+      item.classList.toggle('open', open);
+      q.setAttribute('aria-expanded', String(open));
+    });
   });
 })();
 </script>
