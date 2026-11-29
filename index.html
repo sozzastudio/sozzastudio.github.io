@@ -369,23 +369,51 @@ h2 .serif { color: var(--orange-light); font-size: 1em; letter-spacing: -0.03em;
 
 
 
-/* ============ PORTFÓLIO DE DESIGN ============ */
-.art-head { margin: 46px 0 14px; }
-.art-track { align-items: stretch; }
-.art-item {
-  position: relative; flex: none; scroll-snap-align: start; padding: 0; border: 1px solid var(--stroke-2); cursor: zoom-in;
-  width: clamp(220px, 22vw, 280px); aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: #111;
-  transition: transform 0.5s var(--ease), border-color 0.4s, box-shadow 0.5s;
+/* ============ ÁLBUNS DE DESIGN ============ */
+.art-head { margin: 46px 0 22px; }
+.albums { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px; }
+.album { position: relative; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; color: inherit; }
+.album-stack { position: relative; aspect-ratio: 4 / 4.4; margin: 14px 18px 18px; }
+.album-stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 14px; border: 1px solid var(--stroke-2); box-shadow: 0 18px 40px -16px rgba(0,0,0,0.9); transition: transform 0.6s var(--spring), box-shadow 0.4s; transform-origin: 50% 90%; }
+.album-stack img:nth-child(1) { transform: rotate(-7deg) translate(-6%, 2%) scale(0.92); filter: brightness(0.7); }
+.album-stack img:nth-child(2) { transform: rotate(6deg) translate(6%, 1%) scale(0.95); filter: brightness(0.82); }
+.album-stack img:nth-child(3) { transform: none; }
+.album:hover .album-stack img:nth-child(1), .album:focus-visible .album-stack img:nth-child(1) { transform: rotate(-14deg) translate(-20%, 0) scale(0.92); }
+.album:hover .album-stack img:nth-child(2), .album:focus-visible .album-stack img:nth-child(2) { transform: rotate(12deg) translate(20%, -2%) scale(0.95); }
+.album:hover .album-stack img:nth-child(3) { transform: translateY(-6px); box-shadow: 0 30px 60px -20px rgba(255,90,0,0.55); }
+.album-badge { position: absolute; z-index: 2; right: -6px; top: -8px; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em; padding: 5px 9px; border-radius: 8px; background: var(--orange); color: #fff; box-shadow: 0 6px 18px -4px rgba(255,90,0,0.8); }
+.album-info { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 0 6px; }
+.album-info b { display: block; font-size: 1.2rem; letter-spacing: -0.03em; }
+.album-info small { display: block; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); margin-top: 3px; }
+.album-open { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--glass-2); border: 1px solid var(--stroke-2); transition: background 0.3s, transform 0.4s var(--spring); }
+.album:hover .album-open { background: var(--orange); border-color: var(--orange); transform: rotate(-45deg); }
+.album-soon { border: 1px dashed var(--stroke-2); border-radius: 20px; display: grid; place-items: center; text-align: center; padding: 30px 20px; color: var(--dim); min-height: 260px; }
+.album-soon b { display: block; color: var(--text-2); font-size: 1rem; margin-bottom: 6px; }
+.album-soon small { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.album-view { display: flex; flex-direction: column; gap: 14px; width: min(1100px, 100vw); animation: lbIn 0.55s var(--ease) both; }
+.album-top { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 22px; }
+.album-top small { display: block; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange-light); }
+.album-top b { font-size: 1.3rem; letter-spacing: -0.03em; }
+.album-count { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.album-track { --h: min(68vh, 520px); display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 0 calc(50% - var(--h) * 0.4); scrollbar-width: none; }
+.album-track::-webkit-scrollbar { display: none; }
+.album-track img { flex: none; scroll-snap-align: center; height: var(--h); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; border: 1px solid var(--stroke-2); opacity: 0.35; transform: scale(0.92); transition: opacity 0.5s, transform 0.5s var(--ease); }
+.album-track img.on { opacity: 1; transform: none; box-shadow: 0 40px 100px -30px rgba(255,90,0,0.5); }
+.album-nav { display: flex; justify-content: center; align-items: center; gap: 16px; }
+.album-dots { display: flex; gap: 6px; }
+.album-dots i { width: 7px; height: 7px; border-radius: 4px; background: rgba(255,255,255,0.25); transition: width 0.4s var(--spring), background 0.3s; cursor: pointer; }
+.album-dots i.on { width: 22px; background: var(--orange); }
+@media (max-width: 700px) {
+  .albums { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .album-stack { margin: 10px 12px 12px; }
+  .album-info b { font-size: 1rem; }
+  .album-open { width: 30px; height: 30px; }
+  .album-soon { min-height: 200px; padding: 16px; }
+  .album-track { padding: 0 9vw; gap: 10px; }
+  .album-track img { height: auto; width: 82vw; }
+  .art-head { margin-top: 34px; }
 }
-.art-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); -webkit-user-drag: none; user-select: none; }
-.art-item:hover { transform: translateY(-6px); border-color: rgba(255,90,0,0.6); box-shadow: 0 30px 60px -24px rgba(255,90,0,0.5); }
-.art-item:hover img { transform: scale(1.05); }
-.art-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 12px; text-align: left; color: #fff; font-size: 0.9rem; font-weight: 600; background: linear-gradient(to top, rgba(0,0,0,0.85), transparent); opacity: 0; transform: translateY(8px); transition: opacity 0.4s, transform 0.4s var(--ease); }
-.art-cap small { display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange-light); font-weight: 500; margin-bottom: 3px; }
-.art-item:hover .art-cap, .art-item:focus-visible .art-cap { opacity: 1; transform: none; }
-.art-big { display: block; max-height: 86vh; max-width: 92vw; border-radius: 16px; border: 1px solid var(--stroke-2); box-shadow: 0 40px 120px -30px rgba(255,90,0,0.45); }
-@media (hover: none) { .art-cap { opacity: 1; transform: none; } }
-@media (max-width: 700px) { .art-item { width: 62vw; } .art-head { margin-top: 34px; } }
 
 /* ============ PAINÉIS DE LED ============ */
 .led-track {
@@ -954,23 +982,10 @@ footer { border-top: 1px solid var(--stroke); padding: 34px 22px calc(40px + env
     </div>
 
     <div class="art-head reveal">
-      <div class="kicker" style="margin:0"><span class="bar"></span>Algumas artes que eu fiz</div>
+      <div class="kicker" style="margin:0"><span class="bar"></span>Portfólio por nicho</div>
+      <p class="lead" style="margin-top:10px">Toque em um álbum para ver as artes.</p>
     </div>
-    <div class="led-track art-track reveal" id="artTrack" aria-label="Portfólio de design">
-      <button class="art-item" data-art="art-paris" aria-label="Ampliar arte: Paris no olhar"><img src="media/art-paris.jpg" alt="Post de feed para ótica: Paris no olhar" width="720" height="900" loading="lazy" decoding="async" draggable="false"><span class="art-cap"><small>Ótica · Feed</small>Paris no olhar</span></button>
-      <button class="art-item" data-art="art-icone-assinatura" aria-label="Ampliar arte: Ícone com assinatura"><img src="media/art-icone-assinatura.jpg" alt="Post de feed para ótica: Ícone com assinatura" width="720" height="900" loading="lazy" decoding="async" draggable="false"><span class="art-cap"><small>Ótica · Feed</small>Ícone com assinatura</span></button>
-      <button class="art-item" data-art="art-icone" aria-label="Ampliar arte: Ícone"><img src="media/art-icone.jpg" alt="Post de feed para ótica: Ícone" width="720" height="900" loading="lazy" decoding="async" draggable="false"><span class="art-cap"><small>Ótica · Feed</small>Ícone</span></button>
-      <button class="art-item" data-art="art-presenca" aria-label="Ampliar arte: Presença"><img src="media/art-presenca.jpg" alt="Post de feed para ótica: Presença" width="720" height="900" loading="lazy" decoding="async" draggable="false"><span class="art-cap"><small>Ótica · Feed</small>Presença</span></button>
-      <button class="art-item" data-art="art-attitude" aria-label="Ampliar arte: Attitude"><img src="media/art-attitude.jpg" alt="Post de feed para ótica: Attitude" width="720" height="900" loading="lazy" decoding="async" draggable="false"><span class="art-cap"><small>Ótica · Feed</small>Attitude</span></button>
-      <button class="art-item" data-art="art-visao" aria-label="Ampliar arte: Visão autêntica"><img src="media/art-visao.jpg" alt="Post de feed para ótica: Visão autêntica" width="720" height="900" loading="lazy" decoding="async" draggable="false"><span class="art-cap"><small>Ótica · Feed</small>Visão autêntica</span></button>
-    </div>
-    <div class="led-hint">
-      <span>← Arraste para ver mais artes →</span>
-      <div class="works-controls">
-        <button class="icon-btn" id="artPrev" aria-label="Arte anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-        <button class="icon-btn" id="artNext" aria-label="Próxima arte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
-      </div>
-    </div>
+    <div class="albums reveal" id="albums"></div>
   </section>
 
   <!-- ============ PAINÉIS DE LED ============ -->
@@ -1146,10 +1161,18 @@ footer { border-top: 1px solid var(--stroke); padding: 34px 22px calc(40px + env
   </a>
 </div>
 
-<!-- Visualizador das artes -->
-<dialog class="lightbox" id="artBox" aria-label="Arte ampliada">
-  <button class="icon-btn lb-close" id="artClose" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <div class="lb-inner"><img id="artBig" class="art-big" alt=""></div>
+<!-- Álbum de artes -->
+<dialog class="lightbox album-box" id="albumBox" aria-label="Álbum de artes">
+  <button class="icon-btn lb-close" id="albumClose" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="album-view">
+    <div class="album-top"><div><small id="albumTag">Álbum</small><b id="albumTitle"></b></div><span class="album-count" id="albumCount">1 / 1</span></div>
+    <div class="album-track" id="albumTrack"></div>
+    <div class="album-nav">
+      <button class="icon-btn" id="albumPrev" aria-label="Arte anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="album-dots" id="albumDots"></div>
+      <button class="icon-btn" id="albumNext" aria-label="Próxima arte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+  </div>
 </dialog>
 
 <!-- Player dos trabalhos -->
@@ -1173,6 +1196,18 @@ footer { border-top: 1px solid var(--stroke); padding: 34px 22px calc(40px + env
 const CONFIG = {
   whatsapp: '5581992426036',
   saudacao: 'Olá, SOZZĀ! ',
+  // Álbuns de design: cada arte usa media/<file>.jpg (capa) e media/<file>-hd.jpg (ampliada).
+  // Para um novo nicho, é só adicionar outro álbum aqui.
+  albums: [
+    { name: 'Óticas', type: 'Posts de feed', arts: [
+      { file: 'art-paris', title: 'Paris no olhar' },
+      { file: 'art-icone-assinatura', title: 'Ícone com assinatura' },
+      { file: 'art-icone', title: 'Ícone' },
+      { file: 'art-presenca', title: 'Presença' },
+      { file: 'art-attitude', title: 'Attitude' },
+      { file: 'art-visao', title: 'Visão autêntica' }
+    ] }
+  ],
   // Cada trabalho usa arquivos da pasta media/: <slug>.mp4 (vídeo completo),
   // <slug>.jpg (capa), clip-<slug>.mp4 (trecho curto do topo) e clip-<slug>.jpg.
   works: [
@@ -1400,16 +1435,51 @@ const CONFIG = {
     return t;
   }
   hScroll('ledTrack', 'ledPrev', 'ledNext');
-  const artTrack = hScroll('artTrack', 'artPrev', 'artNext');
-  (function artViewer() {
-    const box = document.getElementById('artBox'), big = document.getElementById('artBig');
-    artTrack.addEventListener('click', (e) => {
-      const b = e.target.closest('.art-item'); if (!b || artTrack.classList.contains('dragging')) return;
-      big.src = media(`${b.dataset.art}-hd.jpg`); big.alt = b.querySelector('img').alt;
-      if (box.showModal) box.showModal(); else window.open(big.src, '_blank');
+  (function albums() {
+    const wrap = document.getElementById('albums');
+    const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    CONFIG.albums.forEach((al, i) => {
+      const b = document.createElement('button');
+      b.className = 'album'; b.setAttribute('aria-label', `Abrir álbum ${al.name} (${al.arts.length} artes)`);
+      const cover = al.arts.slice(0, 3).reverse();
+      b.innerHTML = `<div class="album-stack">${cover.map((a) => `<img src="${media(a.file + '.jpg')}" alt="" loading="lazy" decoding="async">`).join('')}<span class="album-badge">${al.arts.length} artes</span></div>
+        <div class="album-info"><div><b>${al.name}</b><small>${al.type}</small></div><span class="album-open" aria-hidden="true">${arrow}</span></div>`;
+      b.addEventListener('click', () => openAlbum(i));
+      wrap.appendChild(b);
     });
-    document.getElementById('artClose').addEventListener('click', () => box.close());
-    box.addEventListener('click', (e) => { if (e.target === box || e.target.classList.contains('lb-inner')) box.close(); });
+    const soon = document.createElement('div');
+    soon.className = 'album-soon'; soon.innerHTML = '<div><b>Novos álbuns em breve</b><small>Agências · Clínicas · e mais</small></div>';
+    wrap.appendChild(soon);
+
+    const box = document.getElementById('albumBox'), track = document.getElementById('albumTrack'), dots = document.getElementById('albumDots');
+    const count = document.getElementById('albumCount');
+    let imgs = [], cur = 0;
+    function mark() {
+      const mid = track.scrollLeft + track.clientWidth / 2; let best = 0, bd = 1e9;
+      imgs.forEach((im, k) => { const c = im.offsetLeft + im.offsetWidth / 2; const d = Math.abs(c - mid); if (d < bd) { bd = d; best = k; } });
+      cur = best; imgs.forEach((im, k) => im.classList.toggle('on', k === cur));
+      [...dots.children].forEach((d, k) => d.classList.toggle('on', k === cur));
+      count.textContent = `${cur + 1} / ${imgs.length}`;
+    }
+    const go = (k) => { k = Math.max(0, Math.min(imgs.length - 1, k)); const im = imgs[k]; track.scrollTo({ left: im.offsetLeft - (track.clientWidth - im.offsetWidth) / 2 }); };
+    function openAlbum(i) {
+      const al = CONFIG.albums[i];
+      document.getElementById('albumTitle').textContent = al.name;
+      document.getElementById('albumTag').textContent = al.type;
+      track.innerHTML = al.arts.map((a) => `<img src="${media(a.file + '-hd.jpg')}" alt="${al.name}: ${a.title}" decoding="async">`).join('');
+      dots.innerHTML = al.arts.map(() => '<i></i>').join('');
+      imgs = [...track.children];
+      imgs.forEach((im, k) => im.addEventListener('click', () => go(k)));
+      [...dots.children].forEach((d, k) => d.addEventListener('click', () => go(k)));
+      if (box.showModal) box.showModal(); else box.setAttribute('open', '');
+      track.style.scrollBehavior = 'auto'; track.scrollLeft = 0; requestAnimationFrame(() => { go(0); mark(); track.style.scrollBehavior = ''; });
+    }
+    track.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+    document.getElementById('albumPrev').addEventListener('click', () => go(cur - 1));
+    document.getElementById('albumNext').addEventListener('click', () => go(cur + 1));
+    box.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+    document.getElementById('albumClose').addEventListener('click', () => box.close());
+    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
   })();
 
   /* ---------- Carrossel de trabalhos ---------- */
