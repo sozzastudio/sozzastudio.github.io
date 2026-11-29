@@ -616,11 +616,11 @@ footer { border-top: 1px solid var(--stroke); padding: 34px 22px calc(40px + env
   </div>
 
   <div class="clients">
-    <p class="clients-label">Marcas que já confiaram no meu trabalho</p>
-    <div class="marquee" role="img" aria-label="WR Associados, Avvistare, All Blue, Raquel Rolim, Espaço Facial, Dra. Ju">
+    <p class="clients-label">Nichos que já atendi</p>
+    <div class="marquee" role="img" aria-label="Clínicas de estética, Óticas, Seguradoras, Moda, Advocacia, Eventos">
       <div class="marquee-track" aria-hidden="true">
-        <span>WR Associados</span><span>Avvistare</span><span>All Blue</span><span>Raquel Rolim</span><span>Espaço Facial</span><span>Dra. Ju</span>
-        <span>WR Associados</span><span>Avvistare</span><span>All Blue</span><span>Raquel Rolim</span><span>Espaço Facial</span><span>Dra. Ju</span>
+        <span>Clínicas de estética</span><span>Óticas</span><span>Seguradoras</span><span>Moda</span><span>Advocacia</span><span>Eventos</span>
+        <span>Clínicas de estética</span><span>Óticas</span><span>Seguradoras</span><span>Moda</span><span>Advocacia</span><span>Eventos</span>
       </div>
     </div>
   </div>
@@ -886,7 +886,7 @@ footer { border-top: 1px solid var(--stroke); padding: 34px 22px calc(40px + env
       <div>
         <div class="kicker reveal"><span class="idx">06</span><span class="bar"></span>Portfólio</div>
         <h2 id="t-works" class="reveal">Alguns dos <span class="serif">meus trabalhos.</span></h2>
-        <p class="lead reveal">Vídeos reais, entregues para clientes reais. Toque em um vídeo para assistir.</p>
+        <p class="lead reveal">Vídeos reais, de nichos diferentes. Toque em um vídeo para assistir.</p>
       </div>
       <div class="works-controls reveal">
         <button class="icon-btn" id="worksPrev" aria-label="Trabalho anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -899,7 +899,7 @@ footer { border-top: 1px solid var(--stroke); padding: 34px 22px calc(40px + env
     <div class="works-bar"><i id="worksBar"></i></div>
     <div class="works-foot">
       <p>← Arraste para ver mais →</p>
-      <a class="button ghost spark-on" href="https://drive.google.com/drive/folders/1hsSgcJYankhfVgMFHnEutG4YPkPgWXOG?usp=sharing" target="_blank" rel="noopener noreferrer">Portfólio completo <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="button soft spark-on" data-wa="Vi seus trabalhos no site e quero um conteúdo assim!">Quero um vídeo assim <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -1001,12 +1001,12 @@ const CONFIG = {
   whatsapp: '5581992426036',
   saudacao: 'Olá, SOZZĀ! ',
   works: [
-    { id: '1kvoIeEXg51C5QgWxbYCoXAbKXekiFFPU', cat: 'Clínica de estética', name: 'Raquel Rolim · Laser CO2' },
-    { id: '1CdGgBjHX6ypgf57SwsKqbSKF1TPuN3Y7', cat: 'Ótica', name: 'Avvistare' },
-    { id: '1T3Coz1HD8RvrdP0280I4-F9aGklufalD', cat: 'Institucional', name: 'WR Associados' },
-    { id: '199v495VLw-yddfPTJDhwRBJoxaGqe7XZ', cat: 'Moda', name: 'All Blue · Outubro' },
-    { id: '1DOC7SbiAeGzkJrjTgSSMEwkf4zHbUvzW', cat: 'Advocacia', name: 'Dra. Ju · Previdenciário' },
-    { id: '1VgFK2YuOIpPFWEoBq5yyjcFdFgF3bz8w', cat: 'Clínica de estética', name: 'Espaço Facial · Black' }
+    { id: '1kvoIeEXg51C5QgWxbYCoXAbKXekiFFPU', cat: 'Laser CO2', name: 'Clínica de estética' },
+    { id: '1CdGgBjHX6ypgf57SwsKqbSKF1TPuN3Y7', cat: 'Conteúdo orgânico', name: 'Ótica' },
+    { id: '1T3Coz1HD8RvrdP0280I4-F9aGklufalD', cat: 'Institucional', name: 'Seguradora' },
+    { id: '199v495VLw-yddfPTJDhwRBJoxaGqe7XZ', cat: 'Campanha de outubro', name: 'Loja de roupas' },
+    { id: '1DOC7SbiAeGzkJrjTgSSMEwkf4zHbUvzW', cat: 'Direito previdenciário', name: 'Advocacia' },
+    { id: '1VgFK2YuOIpPFWEoBq5yyjcFdFgF3bz8w', cat: 'Campanha Black', name: 'Clínica de estética' }
   ]
 };
 
@@ -1163,7 +1163,7 @@ const CONFIG = {
     if (typeof lb.showModal !== 'function') { window.open(`https://drive.google.com/file/d/${wk.id}/view`, '_blank'); return; }
     frame.src = `https://drive.google.com/file/d/${wk.id}/preview`;
     lbCat.textContent = wk.cat; lbName.textContent = wk.name;
-    lbCta.dataset.wa = `Vi o vídeo "${wk.name}" no seu portfólio e quero um conteúdo assim!`; bindWa(lbCta);
+    lbCta.dataset.wa = `Vi o vídeo de ${wk.name.toLowerCase()} (${wk.cat.toLowerCase()}) no seu portfólio e quero um conteúdo assim!`; bindWa(lbCta);
     lb.showModal();
   }
   track.addEventListener('click', (e) => { const w = e.target.closest('.work'); if (!w) return; if (moved) { moved = false; return; } openWork(+w.dataset.i); });
