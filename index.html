@@ -60,7 +60,7 @@ button { font: inherit; color: inherit; }
   -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 85%);
 }
 .bg-noise {
-  position: fixed; inset: 0; z-index: 2000; pointer-events: none; opacity: 0.045; mix-blend-mode: overlay;
+  position: fixed; inset: 0; z-index: 2000; pointer-events: none; opacity: 0.02; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -1071,7 +1071,7 @@ const CONFIG = {
   function grainient(canvas, opts) {
     const o = Object.assign({
       colors: ['#0c0a0f', '#2a0f0a', '#9a3412', '#ff5a00', '#ffad65'],
-      angle: 55, flow: 0.8, silk: 0.35, grainAmount: 0.08, bands: 1, softness: 1, scale: 1, speed: 1,
+      angle: 55, flow: 0.8, silk: 0.35, grainAmount: 0.012, bands: 1, softness: 1, scale: 1, speed: 1,
       grainSize: 1.2, grainAnimated: true, contrast: 1, saturation: 1, variation: 0,
       interactive: true, stir: 1, clickSwirl: true, intro: true
     }, opts);
@@ -1114,7 +1114,7 @@ const CONFIG = {
         col = mix(vec3(l), col, SAT); col = (col - .5) * CON + .5;
         vec2 gp = floor(gl_FragCoord.xy / GSIZE);
         float gr = h(gp + (GANIM > .5 ? fract(T * 7.) * 91.7 : 0.)) - .5;
-        col += gr * GRAIN * 1.6;
+        col += gr * GRAIN;
         col *= INTRO;
         gl_FragColor = vec4(col, 1.);
       }`;
@@ -1133,7 +1133,7 @@ const CONFIG = {
      ['SCALE', o.scale], ['GSIZE', o.grainSize], ['GANIM', o.grainAnimated ? 1 : 0], ['CON', o.contrast], ['SAT', o.saturation],
      ['VAR', o.variation], ['STIR', o.interactive ? o.stir : 0]].forEach(([k, v]) => gl.uniform1f(U(k), v));
     const uR = U('R'), uT = U('T'), uM = U('M'), uMA = U('MA'), uSW = U('SW'), uI = U('INTRO');
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5) * 0.6;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5) * 0.75;
     function resize() { const r = canvas.getBoundingClientRect(); canvas.width = Math.max(2, r.width * dpr | 0); canvas.height = Math.max(2, r.height * dpr | 0); gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(uR, canvas.width, canvas.height); }
     resize(); addEventListener('resize', resize, { passive: true });
     const host = canvas.parentElement;
