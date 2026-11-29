@@ -367,6 +367,32 @@ h2 .serif { color: var(--orange-light); font-size: 1em; letter-spacing: -0.03em;
 .works-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 22px; flex-wrap: wrap; }
 .works-foot p { margin: 0; color: var(--dim); font-size: 0.85rem; font-family: var(--mono); letter-spacing: 0.04em; }
 
+
+/* ============ PAINÉIS DE LED ============ */
+.led-track { display: flex; gap: 18px; align-items: flex-end; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 22px 26px; margin: 0 -22px 8px; scrollbar-width: none; scroll-padding-left: 22px; }
+.led-track::-webkit-scrollbar { display: none; }
+.led-item { flex: none; scroll-snap-align: start; margin: 0; }
+.led-screen {
+  --h: clamp(230px, 26vw, 330px);
+  position: relative; height: var(--h); aspect-ratio: var(--ar); border-radius: 10px; overflow: hidden; background: #000;
+  border: 7px solid #121212; outline: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 0 0 1px #000, 0 30px 60px -28px rgba(255,90,0,0.55), 0 0 60px -20px rgba(255,90,0,0.35);
+}
+.led-screen video, .led-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* textura de pixels do painel */
+.led-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%); background-size: 3px 3px; mix-blend-mode: multiply; opacity: 0.55; }
+.led-screen::before { content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,0.10), transparent 35%); }
+.led-pole { width: 10px; height: 26px; margin: 0 auto; background: linear-gradient(90deg, #1a1a1a, #2c2c2c, #1a1a1a); border-radius: 0 0 3px 3px; }
+.led-item figcaption { display: flex; justify-content: center; gap: 8px; margin-top: 10px; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
+.led-item figcaption b { color: var(--orange-light); font-weight: 500; }
+.led-live { position: absolute; z-index: 3; top: 8px; left: 8px; display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; border-radius: 6px; background: rgba(0,0,0,0.55); font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.08em; color: #fff; }
+.led-live i { width: 6px; height: 6px; border-radius: 50%; background: #2bd96b; box-shadow: 0 0 8px #2bd96b; animation: blink 1.4s steps(2, start) infinite; }
+.led-grid { margin-top: 18px; }
+@media (max-width: 700px) {
+  .led-track { margin: 0 -12px 6px; padding: 6px 16px 22px; gap: 14px; scroll-padding-left: 16px; }
+  .led-screen { --h: 180px; border-width: 5px; }
+}
+
 /* Lightbox */
 .lightbox { padding: 0; border: 0; background: transparent; max-width: none; max-height: none; width: 100%; height: 100%; color: var(--text); }
 .lightbox::backdrop { background: rgba(0,0,0,0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
@@ -577,6 +603,7 @@ footer { border-top: 1px solid var(--stroke); padding: 34px 22px calc(40px + env
       <li><a href="#captacao">Captação</a></li>
       <li><a href="#edicao">Edição</a></li>
       <li><a href="#design">Design</a></li>
+      <li><a href="#led">Painéis LED</a></li>
       <li><a href="#trabalhos">Trabalhos</a></li>
     </ul>
     <a class="button magnet spark-on" data-wa="Gostaria de um orçamento.">Orçamento</a>
@@ -648,6 +675,7 @@ footer { border-top: 1px solid var(--stroke); padding: 34px 22px calc(40px + env
     <a href="#captacao">Captação</a>
     <a href="#edicao">Edição</a>
     <a href="#design">Design</a>
+    <a href="#led">Painéis LED</a>
     <a href="#trabalhos">Trabalhos</a>
   </div>
 </div>
@@ -893,11 +921,75 @@ footer { border-top: 1px solid var(--stroke); padding: 34px 22px calc(40px + env
     </div>
   </section>
 
+  <!-- ============ PAINÉIS DE LED ============ -->
+  <section id="led" aria-labelledby="t-led" data-spy>
+    <div class="section-head">
+      <div>
+        <div class="kicker reveal"><span class="idx">06</span><span class="bar"></span>Mídia exterior digital · DOOH</div>
+        <h2 id="t-led" class="reveal">Motion para painéis de LED: <span class="serif">sua marca na rua.</span></h2>
+        <p class="lead reveal">Animações de 10 segundos feitas para os painéis e totens de LED da cidade: leitura rápida, contraste alto e entrega no tamanho exato que o painel pede.</p>
+      </div>
+    </div>
+
+    <div class="led-track reveal" id="ledTrack" aria-label="Exemplos de motions em painéis de LED">
+      <figure class="led-item"><div class="led-screen" style="--ar:16/9"><span class="led-live"><i></i>NO AR</span><video data-led="led-grifes-h" muted loop playsinline preload="none" poster="media/led-grifes-h.jpg"></video></div><div class="led-pole"></div><figcaption><b>1920×1080</b>Painel horizontal</figcaption></figure>
+      <figure class="led-item"><div class="led-screen" style="--ar:9/16"><span class="led-live"><i></i>NO AR</span><video data-led="led-lentes-v" muted loop playsinline preload="none" poster="media/led-lentes-v.jpg"></video></div><div class="led-pole"></div><figcaption><b>1080×1920</b>Totem vertical</figcaption></figure>
+      <figure class="led-item"><div class="led-screen" style="--ar:1080/700"><span class="led-live"><i></i>NO AR</span><video data-led="led-semana-f" muted loop playsinline preload="none" poster="media/led-semana-f.jpg"></video></div><div class="led-pole"></div><figcaption><b>1080×700</b>Painel de fachada</figcaption></figure>
+      <figure class="led-item"><div class="led-screen" style="--ar:16/9"><span class="led-live"><i></i>NO AR</span><video data-led="led-zeiss-h" muted loop playsinline preload="none" poster="media/led-zeiss-h.jpg"></video></div><div class="led-pole"></div><figcaption><b>1920×1080</b>Campanha promocional</figcaption></figure>
+      <figure class="led-item"><div class="led-screen" style="--ar:9/16"><span class="led-live"><i></i>NO AR</span><video data-led="led-grifes-v" muted loop playsinline preload="none" poster="media/led-grifes-v.jpg"></video></div><div class="led-pole"></div><figcaption><b>1080×1920</b>Mesma peça, outro formato</figcaption></figure>
+    </div>
+
+    <div class="grid three led-grid">
+      <article class="card reveal">
+        <div class="card-top"><span class="tag">ADAPTAÇÃO</span></div>
+        <h3>Arte em movimento</h3>
+        <p class="sub">Até 10s · 1 formato</p>
+        <ul class="features"><li>Animação da arte que você já tem</li><li>Ajuste para o tamanho do painel</li></ul>
+        <div class="price-wrap">
+          <p class="price-label">Por motion</p>
+          <div class="price"><small>R$</small><span class="count" data-to="190">190</span></div>
+          <a class="button soft block spark-on" data-wa="Tenho interesse em adaptar uma arte para painel de LED (R$ 190).">Quero adaptar</a>
+        </div>
+      </article>
+      <article class="card featured reveal">
+        <div class="card-top"><span class="tag orange">CRIAÇÃO</span><span class="ribbon">MAIS PEDIDO</span></div>
+        <h3>Motion LED</h3>
+        <p class="sub">10s · criado do zero · 1 formato</p>
+        <ul class="features"><li>Roteiro visual e animação exclusivos</li><li>Leitura pensada para quem passa de carro</li><li>1 rodada de ajustes</li></ul>
+        <div class="price-wrap">
+          <p class="price-label">Por motion</p>
+          <div class="price"><small>R$</small><span class="count" data-to="290">290</span></div>
+          <a class="button block magnet spark-on" data-wa="Tenho interesse em um Motion para painel de LED (R$ 290).">Quero meu motion <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="tag">CAMPANHA</span></div>
+        <h3>Campanha LED</h3>
+        <p class="sub">10s · 3 formatos</p>
+        <ul class="features"><li>Criação completa</li><li>Horizontal, vertical e fachada</li></ul>
+        <div class="price-wrap">
+          <p class="price-label">Por campanha</p>
+          <div class="price"><small>R$</small><span class="count" data-to="490">490</span></div>
+          <a class="button soft block spark-on" data-wa="Tenho interesse na Campanha LED com 3 formatos (R$ 490).">Quero a campanha</a>
+        </div>
+      </article>
+    </div>
+    <div class="extras reveal">
+      <h3>Extras</h3>
+      <div class="chips">
+        <span class="chip">Formato extra <b>R$ 70</b></span>
+        <span class="chip">Troca de texto ou data <b>R$ 50</b></span>
+        <span class="chip">Pacote mensal · 4 motions <b>R$ 990</b></span>
+      </div>
+      <p class="terms">Entregue em MP4 no tamanho e na duração exigidos pelo painel. O aluguel e a veiculação no painel são contratados direto com a empresa dona da mídia.</p>
+    </div>
+  </section>
+
   <!-- ============ TRABALHOS (carrossel) ============ -->
   <section id="trabalhos" aria-labelledby="t-works" data-spy>
     <div class="section-head">
       <div>
-        <div class="kicker reveal"><span class="idx">06</span><span class="bar"></span>Portfólio</div>
+        <div class="kicker reveal"><span class="idx">07</span><span class="bar"></span>Portfólio</div>
         <h2 id="t-works" class="reveal">Alguns dos <span class="serif">meus trabalhos.</span></h2>
         <p class="lead reveal">Vídeos reais, de nichos diferentes. Toque em um vídeo para assistir.</p>
       </div>
@@ -920,7 +1012,7 @@ footer { border-top: 1px solid var(--stroke); padding: 34px 22px calc(40px + env
   <section aria-labelledby="t-como">
     <div class="section-head">
       <div>
-        <div class="kicker reveal"><span class="idx">07</span><span class="bar"></span>Simples assim</div>
+        <div class="kicker reveal"><span class="idx">08</span><span class="bar"></span>Simples assim</div>
         <h2 id="t-como" class="reveal">Como funciona</h2>
       </div>
     </div>
@@ -935,7 +1027,7 @@ footer { border-top: 1px solid var(--stroke); padding: 34px 22px calc(40px + env
   <section id="duvidas" aria-labelledby="t-faq">
     <div class="section-head">
       <div>
-        <div class="kicker reveal"><span class="idx">08</span><span class="bar"></span>Dúvidas frequentes</div>
+        <div class="kicker reveal"><span class="idx">09</span><span class="bar"></span>Dúvidas frequentes</div>
         <h2 id="t-faq" class="reveal">Antes de fechar</h2>
       </div>
     </div>
@@ -1212,6 +1304,18 @@ const CONFIG = {
     // só toca quando o topo está na tela
     new IntersectionObserver((en) => { en[0].isIntersecting ? play(vids[cur]) : vids[cur].pause(); }, { threshold: 0.2 }).observe(box.parentElement);
     runClock();
+  })();
+
+  /* ---------- Painéis de LED: toca só o que está na tela ---------- */
+  (function led() {
+    const vids = [...document.querySelectorAll('[data-led]')];
+    if (lite) return; // modo leve: só as capas
+    const io = new IntersectionObserver((en) => en.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting) { if (!v.src) v.src = media(`${v.dataset.led}.mp4`); const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+      else v.pause();
+    }), { threshold: 0.35 });
+    vids.forEach((v) => io.observe(v));
   })();
 
   /* ---------- Carrossel de trabalhos ---------- */
