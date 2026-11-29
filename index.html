@@ -409,7 +409,7 @@ h2 .serif { color: var(--orange-light); font-size: 1em; letter-spacing: -0.03em;
   .album-stack { margin: 10px 12px 12px; }
   .album-info b { font-size: 1rem; }
   .album-open { width: 30px; height: 30px; }
-  .album-soon { min-height: 200px; padding: 16px; }
+  .album-soon { grid-column: 1 / -1; min-height: 90px; padding: 16px; }
   .album-track { padding: 0 9vw; gap: 10px; }
   .album-track img { height: auto; width: 82vw; }
   .art-head { margin-top: 34px; }
@@ -1206,6 +1206,16 @@ const CONFIG = {
       { file: 'art-presenca', title: 'Presença' },
       { file: 'art-attitude', title: 'Attitude' },
       { file: 'art-visao', title: 'Visão autêntica' }
+    ] },
+    { name: 'Marcas & Negócios', type: 'Projetos variados', arts: [
+      { file: 'art-neg-1', title: 'Arte 1' },
+      { file: 'art-neg-2', title: 'Arte 2' },
+      { file: 'art-neg-3', title: 'Arte 3' },
+      { file: 'art-neg-4', title: 'Arte 4' },
+      { file: 'art-neg-5', title: 'Arte 5' },
+      { file: 'art-neg-6', title: 'Arte 6' },
+      { file: 'art-neg-7', title: 'Arte 7' },
+      { file: 'art-neg-8', title: 'Arte 8' }
     ] }
   ],
   // Cada trabalho usa arquivos da pasta media/: <slug>.mp4 (vídeo completo),
