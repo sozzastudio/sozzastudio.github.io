@@ -1248,6 +1248,53 @@ const CONFIG = {
   }
   document.querySelectorAll('[data-wa]').forEach(bindWa);
 
+  /* ---------- Leads no Ozzy ----------
+     Cada clique em WhatsApp gera um código curto (ex.: K7Q2), coloca no fim da
+     mensagem e registra o pedido no Ozzy (só o serviço e a origem; nada pessoal). */
+  const OZ_LEADS = {
+    url: 'https://ahthbmpgqwruqlpjctrd.supabase.co/rest/v1/oz_leads',
+    key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFodGhibXBncXdydXFscGpjdHJkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0OTYzNDMsImV4cCI6MjExMDA3MjM0M30.0DJBKfjnEMUjwdw-7-FsGatIYfl-y-F2FSpCL3cHpFY'
+  };
+  function leadSource() {
+    const q = new URLSearchParams(location.search);
+    const utm = q.get('utm_source') || q.get('origem');
+    if (utm) return utm.toLowerCase().slice(0, 60);
+    const r = document.referrer.toLowerCase();
+    if (r.includes('instagram')) return 'instagram';
+    if (r.includes('google')) return 'google';
+    if (r.includes('facebook') || r.includes('fb.')) return 'facebook';
+    if (r.includes('tiktok')) return 'tiktok';
+    return r && !r.includes(location.hostname) ? 'outro site' : 'direto';
+  }
+  function leadCode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', b = new Uint8Array(4);
+    crypto.getRandomValues(b);
+    return Array.from(b, (n) => chars[n % chars.length]).join('');
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-wa]');
+    if (!a) return;
+    const code = leadCode();
+    const num = (CONFIG.whatsapp || '').replace(/\D/g, '');
+    const text = encodeURIComponent(`${CONFIG.saudacao}${a.dataset.wa} (cód. ${code})`);
+    a.href = num ? `https://wa.me/${num}?text=${text}` : `https://wa.me/?text=${text}`;
+    try {
+      fetch(OZ_LEADS.url, {
+        method: 'POST', keepalive: true,
+        headers: { apikey: OZ_LEADS.key, Authorization: 'Bearer ' + OZ_LEADS.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({
+          ref_code: code,
+          service: String(a.dataset.wa).slice(0, 240),
+          section: (a.closest('section[id]') || {}).id || (a.closest('nav') ? 'menu' : 'site'),
+          source: leadSource(),
+          referrer: document.referrer.slice(0, 300),
+          page_url: location.href.split('#')[0].slice(0, 300),
+          device: matchMedia('(pointer: coarse)').matches ? 'celular' : 'computador'
+        })
+      }).catch(() => {});
+    } catch (err) { /* o WhatsApp abre mesmo se o registro falhar */ }
+  }, true);
+
   /* ---------- BlurText ---------- */
   document.querySelectorAll('[data-blur]').forEach((el) => {
     if (prefersReduced) return;
